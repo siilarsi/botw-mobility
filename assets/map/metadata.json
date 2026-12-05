@@ -1,0 +1,12 @@
+{
+  "width": 2504,
+  "height": 2048,
+  "tileSize": 256,
+  "maxLevel": 2,
+  "west": -4896,
+  "east": 5120,
+  "north": 4008,
+  "south": -4180,
+  "gameUnitsPerPixelX": 4.0,
+  "gameUnitsPerPixelY": 3.998046875
+}
