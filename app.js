@@ -44,6 +44,53 @@ function materialMarkup(ids) {
     return `<div class="material-row ${count >= m[2] ? 'full' : ''}" data-material-row="${i}"><span>${esc(m[1])}</span><div class="counter"><button data-material="${i}" data-delta="-1" aria-label="Remove ${esc(m[1])}" ${count <= 0 ? 'disabled' : ''}>${icon('minus')}</button><output aria-label="${esc(m[1])} collected">${count} / ${m[2]}</output><button data-material="${i}" data-delta="1" aria-label="Add ${esc(m[1])}" ${count >= m[2] ? 'disabled' : ''}>${icon('plus')}</button></div></div>`;
   }).join('')}</div>`;
 }
+// Native solutions stay collapsed until requested. Only disclosure state is transient.
+const expandedWalkthroughs = new Set();
+function walkthroughContent(id, owner = '') {
+  const entry = WALKTHROUGHS[id];
+  if (!entry) return '';
+  return `${entry.intro ? `<p class="walk-intro">${esc(entry.intro)}</p>` : ''}
+    ${entry.steps.length ? `<ol class="walk-steps">${entry.steps.map(text=>`<li>${esc(text)}</li>`).join('')}</ol>` : ''}
+    ${entry.diagram ? `<figure class="walk-diagram"><img src="assets/diagrams/${esc(entry.diagram)}.svg" alt="${esc(DIAGRAMS[entry.diagram])}" loading="lazy" width="560" height="380"><figcaption>${esc(DIAGRAMS[entry.diagram])}</figcaption></figure>` : ''}
+    ${entry.locations.length ? `<button class="walk-map" data-walk-map="${id}" data-owner="${owner}">${icon('pin')}Show ${entry.locations.length===1?'location':'locations'} on map</button>` : ''}
+    ${entry.children.map(child=>walkthroughMarkup(child,owner)).join('')}
+    ${entry.sources.length ? `<details class="walk-sources"><summary>Sources · optional reading</summary><ul>${entry.sources.map(url=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(sourceLabel(url))}</a></li>`).join('')}</ul></details>` : ''}`;
+}
+function walkthroughMarkup(id, owner = '') {
+  const entry = WALKTHROUGHS[id];
+  return entry ? `<details class="native-walkthrough" data-walkthrough="${id}" ${expandedWalkthroughs.has(id)?'open':''}><summary>${esc(entry.title)}</summary><div class="walk-content">${walkthroughContent(id,owner)}</div></details>` : '';
+}
+function sourceLabel(url) {
+  const parsed = new URL(url);
+  return parsed.hostname.replace(/^www\./,'')+' · '+decodeURIComponent(parsed.pathname.split('/').filter(Boolean).pop()).replaceAll('_',' ').replaceAll('-',' ');
+}
+const DIAGRAMS = {
+  'shee-vaneer':'Shee Vaneer solution. Gate at top, viewing platform below. Rows from the gate: columns 5, 1, 2, 4, 2.',
+  'shee-venath':'Shee Venath solution. Gate at top, viewing platform below. Rows from the gate: columns 2, 4, 1, 3, 5.',
+  windmills:'Fan directions viewed from the entrance: far left right, far right toward you; both interior fans left; near left right, near right away from you.',
+  medoh:'Medoh orientation, looking from tail to beak. Left wing: alcove, bomb channel and underside. Right wing: gondola and windmills. Main control is on the roof.',
+  'color-count':'Kihiro Moh: red slot 1, green slot 2, yellow slot 2, blue or violet slot 4. One orb per color row.',
+  'final-trial':'Final Trial from the entrance, facing the locked door. Near left electricity, near right fire, far left water, far right wind. Each chamber releases one lock.'
+};
+document.addEventListener('toggle', event=>{
+  const details=event.target;
+  if(!details.isConnected || !details.matches?.('[data-walkthrough]')) return;
+  if(details.open) expandedWalkthroughs.add(details.dataset.walkthrough);
+  else expandedWalkthroughs.delete(details.dataset.walkthrough);
+},true);
+function openWalkthrough(id, owner='') {
+  if(!WALKTHROUGHS[id]) return;
+  const dialog=$('#walkthrough-dialog'); dialog.dataset.walkthroughId=id;dialog.dataset.owner=owner;
+  $('#walkthrough-title').textContent=WALKTHROUGHS[id].title;
+  $('#walkthrough-content').innerHTML=walkthroughContent(id,owner);
+  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
+}
+$('#walkthrough-close').onclick=()=>$('#walkthrough-dialog').close();
+$('#walkthrough-dialog').addEventListener('click',event=>{
+  if(event.target!==event.currentTarget)return;
+  const b=event.target.getBoundingClientRect();
+  if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)event.target.close();
+});
 function objectiveBody(step) {
   const done = !!state.done[step.id], skipped = !!state.skipped[step.id];
   return `<div class="objective-body">
@@ -53,7 +100,7 @@ function objectiveBody(step) {
     ${materialMarkup(step.materials)}
     ${step.tip ? `<p class="game-tip">${esc(step.tip)}</p>` : ''}
     <div class="objective-actions"><button class="obtain-button ${done ? 'is-obtained' : ''}" data-obtain="${step.id}" aria-pressed="${done}" aria-label="${done ? 'Undo acquisition of' : 'Obtain'} ${esc(step.title)}">${icon('check')}${done ? 'Acquired · undo' : 'Acquired'}</button><button class="locate-button" data-locate="${step.id}" aria-label="Locate ${esc(step.title)} on map">${icon('pin')}<span>Locate</span></button>${step.optional ? `<button class="skip-button" data-skip="${step.id}">${skipped ? 'Restore' : 'Skip'}</button>` : ''}</div>
-    ${step.link ? `<a class="walkthrough" href="${esc(step.link)}" target="_blank" rel="noopener">Walkthrough</a>` : ''}
+    ${step.walkthroughs.map(id=>walkthroughMarkup(id,step.id)).join('')}
   </div>`;
 }
 function renderGuide() {
@@ -123,7 +170,7 @@ function setView(name) {
     button.tabIndex = active ? 0 : -1;
   });
   if (name === 'guide') window.scrollTo({top:guideScroll,behavior:'instant'});
-  else { initTerrain(); resizeMap(); $('#map-location').textContent=DATA.steps.find(step=>step.id===selected).loc; }
+  else { initTerrain(); resizeMap(); if(!mapContext)$('#map-location').textContent=DATA.steps.find(step=>step.id===selected).loc; }
 }
 $$('[data-view]').forEach((button,index) => {
   button.addEventListener('click', () => setView(button.dataset.view));
@@ -148,7 +195,7 @@ function renderStamina() {
   }).join('')}</div><p class="stamina-total"><strong>${(1+state.vessels*.2).toFixed(1)} / 3 wheels</strong> · ${shrineCount()} shrines cleared</p>
     <div class="vessel-row"><span>Vessels redeemed</span><div class="counter"><button data-vessel="-1" aria-label="Remove stamina vessel" ${state.vessels<=0?'disabled':''}>${icon('minus')}</button><output id="vessel-count">${state.vessels} / 10</output><button data-vessel="1" aria-label="Add stamina vessel" ${state.vessels>=10?'disabled':''}>${icon('plus')}</button></div></div>
     <p class="stamina-game-note">Four Spirit Orbs buy one vessel at a Goddess Statue. Ten vessels give three full wheels.${unspent>=4?` ${Math.floor(unspent/4)} vessel${Math.floor(unspent/4)===1?'':'s'} available from your cleared shrines.`:''}</p>
-    <details class="shrine-disclosure" ${disclosureOpen?'open':''}><summary>Nearby shrines</summary>${groups.map(region => `<h3 class="shrine-region">${esc(region)}</h3>${DATA.shrines.filter(shrine=>shrine.region===region).map(shrine=>`<div class="shrine-row"><span>${esc(shrine.name)}</span><button data-shrine="${esc(shrine.name)}" aria-pressed="${!!state.shrines[shrine.name]}" aria-label="${state.shrines[shrine.name]?'Undo clearing':'Clear'} ${esc(shrine.name)} Shrine">${state.shrines[shrine.name]?icon('check')+'Cleared':'Clear shrine'}</button></div>`).join('')}`).join('')}</details>`;
+    <details class="shrine-disclosure" ${disclosureOpen?'open':''}><summary>Nearby shrines</summary>${groups.map(region => `<h3 class="shrine-region">${esc(region)}</h3>${DATA.shrines.filter(shrine=>shrine.region===region).map(shrine=>`<div class="shrine-row"><button class="shrine-solution" data-solution="${shrine.walkthrough}" aria-label="${esc(shrine.name)} Shrine walkthrough">${esc(shrine.name)}</button><button data-shrine="${esc(shrine.name)}" aria-pressed="${!!state.shrines[shrine.name]}" aria-label="${state.shrines[shrine.name]?'Undo clearing':'Clear'} ${esc(shrine.name)} Shrine">${state.shrines[shrine.name]?icon('check')+'Cleared':'Clear shrine'}</button></div>`).join('')}`).join('')}</details>`;
   if (focusedShrine) [...$('#stamina-content').querySelectorAll('[data-shrine]')].find(button=>button.dataset.shrine===focusedShrine)?.focus({preventScroll:true});
 }
 $('#stamina-open').onclick = () => { renderStamina(); $('#stamina-dialog').showModal(); $('#stamina-dialog').scrollTop=0; };
@@ -181,7 +228,11 @@ document.addEventListener('click', event => {
     if (state.skipped[step.id]) { delete state.done[step.id]; selected = nextObjective()?.id || step.id; if (opened === step.id) opened = selected; }
     saveProgress(); renderGuide(); scheduleMap();
   }
+  if(button.dataset.solution) openWalkthrough(button.dataset.solution);
+  if(button.dataset.walkMap) showWalkthroughMap(button.dataset.walkMap,button.dataset.owner||'');
+  if(button.id==='map-back') returnFromMap();
   if (button.dataset.locate) {
+    clearMapContext();
     selected = button.dataset.locate; setView('map'); focusObjective(selected);
   }
   if (button.dataset.material !== undefined) {
@@ -294,8 +345,82 @@ function drawPlaces(){
     ctx.fillStyle=kind==='water'?'#345e60':kind==='region'?'#5c6049':'#394738';ctx.fillText(text,pos[0],pos[1]-20);
   }
 }
+let mapContext=null;
+const placeButtons=new Map();
+function clearMapContext(){
+  mapContext=null;placeButtons.clear();$$('[data-map-place]').forEach(button=>button.remove());
+  $('#map-context').hidden=true;scheduleMap();
+}
+function showWalkthroughMap(id,owner=''){
+  const entry=WALKTHROUGHS[id];if(!entry?.locations.length)return;
+  clearMapContext();mapContext={id,owner};
+  // Close modal layers before exposing the map. Their caller is restored by Back.
+  const fromShrines=$('#stamina-dialog').open;
+  mapContext.fromShrines=fromShrines;
+  $$('dialog[open]').forEach(dialog=>dialog.close());
+  if(owner)selected=owner;
+  setView('map');
+  entry.locations.forEach((place,index)=>{
+    const button=document.createElement('button');button.className='map-pin place-pin';button.dataset.mapPlace=String(index);
+    button.innerHTML=`<span>${String.fromCharCode(65+index)}</span>`;
+    button.title=place.label;button.setAttribute('aria-label',place.label+' · return to walkthrough');
+    button.onclick=()=>returnFromMap();$('#map-markers').append(button);placeButtons.set(index,button);
+  });
+  $('#map-location').textContent=entry.title;
+  $('#map-context').hidden=false;
+  $('#map-context').innerHTML=`<button id="map-back">Back to walkthrough</button><ol class="map-key">${entry.locations.map((place,i)=>`<li><b>${String.fromCharCode(65+i)}</b> ${esc(place.label)}</li>`).join('')}</ol>`;
+  const points=entry.locations.map(p=>mapPoint(p.xy));
+  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+  const top=$('.map-heading').getBoundingClientRect().bottom+28,bottom=mapHeight-70;
+  center=[(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2];
+  mapScale=Math.max(minScale(),Math.min(2.2,(mapWidth-110)/(Math.max(...xs)-Math.min(...xs)+150),(bottom-top)/(Math.max(...ys)-Math.min(...ys)+150)));
+  center[1]+=(mapHeight/2-(top+bottom)/2)/mapScale;
+  constrainMap();scheduleMap();
+}
+function returnFromMap(){
+  if(!mapContext)return;
+  const {id,owner,fromShrines}=mapContext;
+  clearMapContext();
+  if(owner){
+    function openPath(parent){
+      if(parent===id){expandedWalkthroughs.add(parent);return true}
+      if(WALKTHROUGHS[parent].children.some(openPath)){expandedWalkthroughs.add(parent);return true}
+      return false;
+    }
+    DATA.steps.find(s=>s.id===owner).walkthroughs.some(openPath);
+    openObjective(owner);
+    requestAnimationFrame(()=>{
+      const scope=desktop.matches?$('#desktop-detail'):$('#objective-'+owner);
+      const target=[...scope.querySelectorAll('[data-walkthrough]')].find(el=>el.dataset.walkthrough===id);
+      target?.scrollIntoView({block:'nearest',behavior:'instant'});target?.querySelector('summary').focus({preventScroll:true});
+    });
+  }else{
+    setView('guide');
+    if(fromShrines){renderStamina();$('#stamina-dialog').showModal();}
+    openWalkthrough(id);
+  }
+}
+function positionPlaces(occupied){
+  if(!mapContext)return;
+  for(const [index,button] of placeButtons){
+    const place=WALKTHROUGHS[mapContext.id].locations[index],anchor=screenPoint(mapPoint(place.xy));
+    if(anchor[0]<0||anchor[0]>mapWidth||anchor[1]<0||anchor[1]>mapHeight){button.hidden=true;continue}
+    button.hidden=false;let point=anchor;
+    const clear=p=>occupied.every(q=>Math.hypot(p[0]-q[0],p[1]-q[1])>=44);
+    if(!clear(point)){
+      search:for(let radius=44;radius<180;radius+=24)for(let k=0;k<16;k++){
+        const a=k*Math.PI/8,p=[anchor[0]+radius*Math.cos(a),anchor[1]+radius*Math.sin(a)];
+        if(p[0]>24&&p[0]<mapWidth-24&&p[1]>24&&p[1]<mapHeight-24&&clear(p)){point=p;break search}
+      }
+      ctx.beginPath();ctx.moveTo(...anchor);ctx.lineTo(...point);ctx.strokeStyle='#344a3d';ctx.lineWidth=1.5;ctx.stroke();
+      ctx.beginPath();ctx.arc(...anchor,3,0,Math.PI*2);ctx.fillStyle='#344a3d';ctx.fill();
+    }
+    occupied.push(point);button.style.left=point[0]+'px';button.style.top=point[1]+'px';
+  }
+}
 function positionPins(){
   const occupied=[];
+  positionPlaces(occupied);
   const ordered=[...DATA.steps].sort((a,b)=>(a.id===selected?-1:b.id===selected?1:0));
   for(const step of ordered){
     const button=pinButtons.get(step.id),anchor=screenPoint(mapPoint(step.xy));
@@ -321,12 +446,12 @@ function initTerrain(){
   overview=new Image();overview.onload=()=>{overviewReady=true;scheduleMap()};overview.onerror=()=>{$('#map-error').hidden=false};overview.src='assets/map/overview.webp';
   for(const [index,step] of DATA.steps.entries()){
     const button=document.createElement('button');button.className='map-pin';button.dataset.mapObjective=step.id;
-    button.innerHTML=`<span>${index+1}</span>`;button.title=step.title;button.onclick=()=>openObjective(step.id);
+    button.innerHTML=`<span>${index+1}</span>`;button.title=step.title;button.onclick=()=>{clearMapContext();openObjective(step.id)};
     $('#map-markers').append(button);pinButtons.set(step.id,button);
   }
   const surface=$('#terrain-map'),pointers=new Map();let start=null,dragged=false,lastDistance=0;
   surface.addEventListener('pointerdown',event=>{
-    if(event.button!==0||event.target.closest('.map-controls,.map-credit,.map-error'))return;
+    if(event.button!==0||event.target.closest('.map-controls,.map-credit,.map-error,#map-context'))return;
     if(!pointers.size){start=[event.clientX,event.clientY];dragged=false}
     pointers.set(event.pointerId,[event.clientX,event.clientY]);
     if(pointers.size===2){const [a,b]=[...pointers.values()];lastDistance=Math.hypot(a[0]-b[0],a[1]-b[1]);dragged=true}
@@ -346,7 +471,7 @@ function initTerrain(){
   for(const type of ['pointerup','pointercancel','lostpointercapture'])surface.addEventListener(type,event=>{
     pointers.delete(event.pointerId);if(pointers.size<2)lastDistance=0;start=[...pointers.values()][0]||null;
   });
-  surface.addEventListener('click',event=>{if(dragged&&event.detail!==0&&!event.target.closest('.map-controls,.map-credit,.map-error')){event.preventDefault();event.stopImmediatePropagation();dragged=false}},true);
+  surface.addEventListener('click',event=>{if(dragged&&event.detail!==0&&!event.target.closest('.map-controls,.map-credit,.map-error,#map-context')){event.preventDefault();event.stopImmediatePropagation();dragged=false}},true);
   surface.addEventListener('wheel',event=>{event.preventDefault();const bounds=surface.getBoundingClientRect();zoomMap(event.deltaY<0?1.18:1/1.18,event.clientX-bounds.left,event.clientY-bounds.top)},{passive:false});
   surface.addEventListener('keydown',event=>{
     if(event.target!==surface)return;
@@ -382,4 +507,10 @@ if (resume && DATA.steps.indexOf(resume) >= 4) {
       guideScroll = scrollY;
     }
   }));
+}
+
+// Everything required for a second visit is cached, including all terrain zoom levels.
+// A failed/unsupported cache never prevents the ordinary static site from working.
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{}));
 }

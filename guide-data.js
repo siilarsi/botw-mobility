@@ -17,7 +17,6 @@ const DATA = {
       ],
       "tip": "Use Cryonis to cross cold water. Put future shrine orbs into stamina.",
       "cost": "",
-      "link": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/great-plateau/",
       "dlc": false,
       "optional": false,
       "clears": [
@@ -27,7 +26,11 @@ const DATA = {
         "Keh Namut"
       ],
       "materials": [],
-      "requires": []
+      "requires": [],
+      "walkthroughs": [
+        "plateau-route"
+      ],
+      "source": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/great-plateau/"
     },
     {
       "id": "bandanna",
@@ -46,14 +49,17 @@ const DATA = {
       ],
       "tip": "Climb normally. Save climbing jumps for the full two-star Climbing Set.",
       "cost": "",
-      "link": "https://www.zeldadungeon.net/wiki/Ree_Dahee_Shrine",
       "dlc": false,
       "optional": false,
       "clears": [
         "Ree Dahee"
       ],
       "materials": [],
-      "requires": []
+      "requires": [],
+      "walkthroughs": [
+        "ree-dahee"
+      ],
+      "source": "https://www.zeldadungeon.net/wiki/Ree_Dahee_Shrine"
     },
     {
       "id": "horse",
@@ -72,12 +78,12 @@ const DATA = {
       ],
       "tip": "A strong solid-colored horse takes more stamina to tame. A cooked Endura Carrot can refill it mid-taming.",
       "cost": "20 rupees",
-      "link": "",
       "dlc": false,
       "optional": true,
       "clears": [],
       "materials": [],
-      "requires": []
+      "requires": [],
+      "walkthroughs": []
     },
     {
       "id": "kakariko",
@@ -97,14 +103,16 @@ const DATA = {
       ],
       "tip": "For shield surfing: hold ZL, jump with X, then press A. Snow and sand spare your shield’s durability.",
       "cost": "100 rupees",
-      "link": "",
       "dlc": false,
       "optional": false,
       "clears": [
         "Ta’loh Naeg"
       ],
       "materials": [],
-      "requires": []
+      "requires": [],
+      "walkthroughs": [
+        "ta-loh-naeg"
+      ]
     },
     {
       "id": "satori",
@@ -123,12 +131,12 @@ const DATA = {
       ],
       "tip": "Eat from the inventory while climbing or gliding. Yellow wheels are temporary; shrine vessels are permanent.",
       "cost": "",
-      "link": "",
       "dlc": false,
       "optional": false,
       "clears": [],
       "materials": [],
-      "requires": []
+      "requires": [],
+      "walkthroughs": []
     },
     {
       "id": "bridle",
@@ -146,12 +154,12 @@ const DATA = {
       ],
       "tip": "Epona and the Giant Horse cannot wear ancient horse gear.",
       "cost": "",
-      "link": "",
       "dlc": true,
       "optional": true,
       "clears": [],
       "materials": [],
-      "requires": []
+      "requires": [],
+      "walkthroughs": []
     },
     {
       "id": "fairy2",
@@ -170,12 +178,12 @@ const DATA = {
       ],
       "tip": "If two other Great Fairies are already awake, you can skip this fountain.",
       "cost": "500 rupees · provided by Toren",
-      "link": "",
       "dlc": false,
       "optional": false,
       "clears": [],
       "materials": [],
-      "requires": []
+      "requires": [],
+      "walkthroughs": []
     },
     {
       "id": "rito",
@@ -194,12 +202,12 @@ const DATA = {
       ],
       "tip": "Two levels of cold resistance are enough. The Warm Doublet and Snowquill Tunic share the torso slot and cannot be worn together.",
       "cost": "550 rupees with Warm Doublet",
-      "link": "",
       "dlc": false,
       "optional": false,
       "clears": [],
       "materials": [],
-      "requires": []
+      "requires": [],
+      "walkthroughs": []
     },
     {
       "id": "gale",
@@ -220,14 +228,18 @@ const DATA = {
       ],
       "tip": "Hold X on solid ground to launch. Use all three charges to start the six-minute recharge. No other Divine Beast is needed for the base route.",
       "cost": "",
-      "link": "https://questfern.com/botw/guides/vah-medoh-walkthrough/",
       "dlc": false,
       "requires": [
         "Level 2 cold resistance"
       ],
       "optional": false,
       "clears": [],
-      "materials": []
+      "materials": [],
+      "walkthroughs": [
+        "medoh-boarding",
+        "medoh-terminals"
+      ],
+      "source": "https://questfern.com/botw/guides/vah-medoh-walkthrough/"
     },
     {
       "id": "camera",
@@ -246,14 +258,17 @@ const DATA = {
       ],
       "tip": "At the Horned Statue near Firly Pond, exchange an existing Heart Container for a Stamina Vessel at a net cost of 20 rupees.",
       "cost": "",
-      "link": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/hateno-village/",
       "dlc": false,
       "requires": [
         "Speak to Impa"
       ],
       "optional": false,
       "clears": [],
-      "materials": []
+      "materials": [],
+      "walkthroughs": [
+        "camera-route"
+      ],
+      "source": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/hateno-village/"
     },
     {
       "id": "boots",
@@ -272,14 +287,17 @@ const DATA = {
       ],
       "tip": "The Secret of the Cedars quest from Clavia in Hateno is optional. You can enter the shrine directly.",
       "cost": "",
-      "link": "https://www.zeldadungeon.net/wiki/Tahno_O%27ah_Shrine",
       "dlc": false,
       "optional": false,
       "clears": [
         "Tahno O’ah"
       ],
       "materials": [],
-      "requires": []
+      "requires": [],
+      "walkthroughs": [
+        "tahno-o-ah"
+      ],
+      "source": "https://www.zeldadungeon.net/wiki/Tahno_O%27ah_Shrine"
     },
     {
       "id": "gear",
@@ -299,7 +317,6 @@ const DATA = {
       ],
       "tip": "If your weapons cannot finish the fight, activate the waypoint and return later. This is the route’s hardest armor fight.",
       "cost": "",
-      "link": "https://www.zeldadungeon.net/wiki/Chaas_Qeta_Shrine",
       "dlc": false,
       "requires": [
         "Strong weapons and healing meals"
@@ -308,7 +325,11 @@ const DATA = {
       "clears": [
         "Chaas Qeta"
       ],
-      "materials": []
+      "materials": [],
+      "walkthroughs": [
+        "chaas-qeta"
+      ],
+      "source": "https://www.zeldadungeon.net/wiki/Chaas_Qeta_Shrine"
     },
     {
       "id": "climb2",
@@ -327,7 +348,6 @@ const DATA = {
       ],
       "tip": "Higher upgrades add defense, not mobility. Rain still causes slipping.",
       "cost": "",
-      "link": "https://zeldacentral.com/games/breath-of-the-wild/armor-sets-upgrades/climbing-set/",
       "dlc": false,
       "requires": [
         "All three Climbing pieces",
@@ -340,7 +360,11 @@ const DATA = {
         3
       ],
       "optional": false,
-      "clears": []
+      "clears": [],
+      "walkthroughs": [
+        "climbing-upgrades"
+      ],
+      "source": "https://zeldacentral.com/games/breath-of-the-wild/armor-sets-upgrades/climbing-set/"
     },
     {
       "id": "stealth",
@@ -359,7 +383,6 @@ const DATA = {
       ],
       "tip": "Defer the purchase if rupees are tight. The set also makes collecting insects, lizards and horses easier.",
       "cost": "1,800 rupees",
-      "link": "",
       "dlc": false,
       "requires": [
         "Two Great Fairies"
@@ -369,7 +392,8 @@ const DATA = {
         8
       ],
       "optional": true,
-      "clears": []
+      "clears": [],
+      "walkthroughs": []
     },
     {
       "id": "zora",
@@ -388,12 +412,15 @@ const DATA = {
       ],
       "tip": "You do not need to gather shock arrows, fight the Lynel or board Vah Ruta.",
       "cost": "",
-      "link": "https://www.zeldadungeon.net/wiki/Zora_Armor_(Breath_of_the_Wild)",
       "dlc": false,
       "optional": false,
       "clears": [],
       "materials": [],
-      "requires": []
+      "requires": [],
+      "walkthroughs": [
+        "zora-route"
+      ],
+      "source": "https://www.zeldadungeon.net/wiki/Zora_Armor_(Breath_of_the_Wild)"
     },
     {
       "id": "helm",
@@ -411,14 +438,14 @@ const DATA = {
       ],
       "tip": "",
       "cost": "",
-      "link": "",
       "dlc": false,
       "requires": [
         "Zora Armor"
       ],
       "optional": false,
       "clears": [],
-      "materials": []
+      "materials": [],
+      "walkthroughs": []
     },
     {
       "id": "greaves",
@@ -437,7 +464,6 @@ const DATA = {
       ],
       "tip": "",
       "cost": "",
-      "link": "",
       "dlc": false,
       "requires": [
         "Zora Armor",
@@ -445,7 +471,8 @@ const DATA = {
       ],
       "optional": false,
       "clears": [],
-      "materials": []
+      "materials": [],
+      "walkthroughs": []
     },
     {
       "id": "zora2",
@@ -463,7 +490,6 @@ const DATA = {
       ],
       "tip": "The chest piece alone is enough for waterfalls. Defer these upgrades if you rarely swim.",
       "cost": "",
-      "link": "",
       "dlc": false,
       "requires": [
         "All three Zora pieces",
@@ -475,7 +501,8 @@ const DATA = {
         6
       ],
       "optional": true,
-      "clears": []
+      "clears": [],
+      "walkthroughs": []
     },
     {
       "id": "ravio",
@@ -493,12 +520,12 @@ const DATA = {
       ],
       "tip": "No Farosh scale or shrine completion is needed. The hood replaces the bandanna and breaks the Climbing Set bonus.",
       "cost": "",
-      "link": "",
       "dlc": true,
       "optional": true,
       "clears": [],
       "materials": [],
-      "requires": []
+      "requires": [],
+      "walkthroughs": []
     },
     {
       "id": "saddle",
@@ -517,12 +544,12 @@ const DATA = {
       ],
       "tip": "It cannot bring a horse into Gerudo Desert, Death Mountain or inaccessible terrain. Epona and the Giant Horse cannot wear it.",
       "cost": "",
-      "link": "",
       "dlc": true,
       "optional": true,
       "clears": [],
       "materials": [],
-      "requires": []
+      "requires": [],
+      "walkthroughs": []
     },
     {
       "id": "disguise",
@@ -542,12 +569,12 @@ const DATA = {
       ],
       "tip": "Keep the outfit for Bozai’s two boot quests. Vah Naboris is not required.",
       "cost": "600 rupees",
-      "link": "",
       "dlc": false,
       "optional": false,
       "clears": [],
       "materials": [],
-      "requires": []
+      "requires": [],
+      "walkthroughs": []
     },
     {
       "id": "sand",
@@ -567,7 +594,6 @@ const DATA = {
       ],
       "tip": "The loaned Snow Boots replace your warm trousers. Use the Warm Doublet with a cold-resistance meal, or add a Snowquill Headdress.",
       "cost": "",
-      "link": "https://questfern.com/botw/guides/the-eighth-heroine/",
       "dlc": false,
       "requires": [
         "Gerudo outfit",
@@ -576,7 +602,11 @@ const DATA = {
       ],
       "optional": false,
       "clears": [],
-      "materials": []
+      "materials": [],
+      "walkthroughs": [
+        "highland-photos"
+      ],
+      "source": "https://questfern.com/botw/guides/the-eighth-heroine/"
     },
     {
       "id": "snow",
@@ -595,14 +625,17 @@ const DATA = {
       ],
       "tip": "For severe cold, pair them with a Snowquill Headdress and a cold-resistant torso piece. The boots provide no cold resistance themselves.",
       "cost": "",
-      "link": "https://questfern.com/botw/guides/the-forgotten-sword/",
       "dlc": false,
       "requires": [
         "The Eighth Heroine complete"
       ],
       "optional": false,
       "clears": [],
-      "materials": []
+      "materials": [],
+      "walkthroughs": [
+        "highland-photos"
+      ],
+      "source": "https://questfern.com/botw/guides/the-forgotten-sword/"
     },
     {
       "id": "travel",
@@ -621,14 +654,16 @@ const DATA = {
       ],
       "tip": "Placing it again moves the single destination. Ignore the Guardians rather than fighting them.",
       "cost": "",
-      "link": "",
       "dlc": true,
       "optional": true,
       "clears": [
         "Tu Ka’loh"
       ],
       "materials": [],
-      "requires": []
+      "requires": [],
+      "walkthroughs": [
+        "tu-ka-loh"
+      ]
     },
     {
       "id": "cycle",
@@ -648,7 +683,6 @@ const DATA = {
       ],
       "tip": "This requires substantial story progress. The rest of the mobility toolkit is available without the other Divine Beasts.",
       "cost": "",
-      "link": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/the-champions-ballad/",
       "dlc": true,
       "requires": [
         "Expansion Pass",
@@ -656,7 +690,12 @@ const DATA = {
       ],
       "optional": true,
       "clears": [],
-      "materials": []
+      "materials": [],
+      "walkthroughs": [
+        "other-beasts",
+        "ballad"
+      ],
+      "source": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/the-champions-ballad/"
     }
   ],
   "shrines": [
@@ -668,7 +707,8 @@ const DATA = {
         -1514
       ],
       "note": "Magnesis. Mandatory.",
-      "core": true
+      "core": true,
+      "walkthrough": "oman-au"
     },
     {
       "region": "Great Plateau",
@@ -678,7 +718,8 @@ const DATA = {
         -1990
       ],
       "note": "Remote Bombs. Mandatory.",
-      "core": true
+      "core": true,
+      "walkthrough": "ja-baij"
     },
     {
       "region": "Great Plateau",
@@ -688,7 +729,8 @@ const DATA = {
         -2320
       ],
       "note": "Stasis. Mandatory.",
-      "core": true
+      "core": true,
+      "walkthrough": "owa-daim"
     },
     {
       "region": "Great Plateau",
@@ -698,7 +740,8 @@ const DATA = {
         -1991
       ],
       "note": "Cryonis. Mandatory.",
-      "core": true
+      "core": true,
+      "walkthrough": "keh-namut"
     },
     {
       "region": "Dueling Peaks",
@@ -708,7 +751,8 @@ const DATA = {
         -1658
       ],
       "note": "Use fans and paraglider.",
-      "core": false
+      "core": false,
+      "walkthrough": "bosh-kala"
     },
     {
       "region": "Dueling Peaks",
@@ -718,7 +762,8 @@ const DATA = {
         -1844
       ],
       "note": "Bandanna chest. Timing puzzle.",
-      "core": true
+      "core": true,
+      "walkthrough": "ree-dahee"
     },
     {
       "region": "Dueling Peaks",
@@ -728,7 +773,8 @@ const DATA = {
         -1922
       ],
       "note": "Use Cryonis on waterfalls.",
-      "core": false
+      "core": false,
+      "walkthrough": "ha-dahamar"
     },
     {
       "region": "Dueling Peaks",
@@ -738,7 +784,8 @@ const DATA = {
         -891
       ],
       "note": "Combat tutorial. Shield chest.",
-      "core": false
+      "core": false,
+      "walkthrough": "ta-loh-naeg"
     },
     {
       "region": "Dueling Peaks",
@@ -748,7 +795,8 @@ const DATA = {
         -2474
       ],
       "note": "Bomb the riverside rock wall; motion puzzle.",
-      "core": false
+      "core": false,
+      "walkthrough": "toto-sah"
     },
     {
       "region": "Dueling Peaks",
@@ -758,7 +806,8 @@ const DATA = {
         -1939
       ],
       "note": "Twin Memories: note this shrine’s pattern and use the pattern from the opposite shrine.",
-      "core": false
+      "core": false,
+      "walkthrough": "shee-vaneer"
     },
     {
       "region": "Dueling Peaks",
@@ -768,7 +817,8 @@ const DATA = {
         -1850
       ],
       "note": "Twin Memories: swap patterns with Shee Vaneer.",
-      "core": false
+      "core": false,
+      "walkthrough": "shee-venath"
     },
     {
       "region": "Dueling Peaks",
@@ -778,7 +828,8 @@ const DATA = {
         -839
       ],
       "note": "Avoid stepping on the flowers; Cryonis inside.",
-      "core": false
+      "core": false,
+      "walkthrough": "hila-rao"
     },
     {
       "region": "Central / west",
@@ -788,7 +839,8 @@ const DATA = {
         -1310
       ],
       "note": "Outskirt Stable; use the switch to rotate the room.",
-      "core": false
+      "core": false,
+      "walkthrough": "rota-ooh"
     },
     {
       "region": "Central / west",
@@ -798,7 +850,8 @@ const DATA = {
         -1008
       ],
       "note": "Riverside Stable; stack metal blocks with Magnesis.",
-      "core": false
+      "core": false,
+      "walkthrough": "wahgo-katta"
     },
     {
       "region": "Central / west",
@@ -808,7 +861,8 @@ const DATA = {
         -717
       ],
       "note": "Trial of Power; physics puzzles, longer optional stop.",
-      "core": false
+      "core": false,
+      "walkthrough": "kaam-ya-tak"
     },
     {
       "region": "Central / west",
@@ -818,7 +872,8 @@ const DATA = {
         -462
       ],
       "note": "Satori Mountain; Magnesis and moving platforms.",
-      "core": false
+      "core": false,
+      "walkthrough": "mogg-latan"
     },
     {
       "region": "Central / west",
@@ -828,7 +883,8 @@ const DATA = {
         433
       ],
       "note": "Tabantha Bridge Stable; launch the orb with Stasis.",
-      "core": false
+      "core": false,
+      "walkthrough": "shae-loya"
     },
     {
       "region": "Rito / northwest",
@@ -838,7 +894,8 @@ const DATA = {
         1758
       ],
       "note": "Rito Village; windmill puzzle.",
-      "core": false
+      "core": false,
+      "walkthrough": "akh-va-quot"
     },
     {
       "region": "Rito / northwest",
@@ -848,7 +905,8 @@ const DATA = {
         2207
       ],
       "note": "Flight Range approach; use fans and paraglider.",
-      "core": false
+      "core": false,
+      "walkthrough": "sha-warvo"
     },
     {
       "region": "Rito / northwest",
@@ -858,7 +916,8 @@ const DATA = {
         414
       ],
       "note": "West of Tabantha Tower; wind puzzle with Korok Leaf.",
-      "core": false
+      "core": false,
+      "walkthrough": "kah-okeo"
     },
     {
       "region": "Rito / northwest",
@@ -868,7 +927,8 @@ const DATA = {
         1577
       ],
       "note": "Tanagar Canyon; rolling boulder puzzle.",
-      "core": false
+      "core": false,
+      "walkthrough": "dunba-taag"
     },
     {
       "region": "Rito / northwest",
@@ -878,7 +938,8 @@ const DATA = {
         2555
       ],
       "note": "Snowfield Stable; wind and metal block puzzle.",
-      "core": false
+      "core": false,
+      "walkthrough": "rin-oyaa"
     },
     {
       "region": "Hateno",
@@ -888,7 +949,8 @@ const DATA = {
         -2215
       ],
       "note": "Hateno Village; motion-control maze.",
-      "core": false
+      "core": false,
+      "walkthrough": "myahm-agana"
     },
     {
       "region": "Hateno",
@@ -898,7 +960,8 @@ const DATA = {
         -1687
       ],
       "note": "Bomb the cave entrance; Climbing Boots.",
-      "core": true
+      "core": true,
+      "walkthrough": "tahno-o-ah"
     },
     {
       "region": "Hateno",
@@ -908,7 +971,8 @@ const DATA = {
         -2990
       ],
       "note": "Major Test of Strength; Climbing Gear.",
-      "core": true
+      "core": true,
+      "walkthrough": "chaas-qeta"
     },
     {
       "region": "Hateno",
@@ -918,7 +982,8 @@ const DATA = {
         -1333
       ],
       "note": "Behind waterfall at Lanayru Promenade; three chests.",
-      "core": false
+      "core": false,
+      "walkthrough": "dow-na-eh"
     },
     {
       "region": "Hateno",
@@ -928,7 +993,8 @@ const DATA = {
         -1496
       ],
       "note": "Cursed Statue: shoot glowing eyes at night.",
-      "core": false
+      "core": false,
+      "walkthrough": "kam-urog"
     },
     {
       "region": "Lanayru",
@@ -938,7 +1004,8 @@ const DATA = {
         -463
       ],
       "note": "Use Magnesis scoop for floating balls.",
-      "core": false
+      "core": false,
+      "walkthrough": "daka-tuss"
     },
     {
       "region": "Lanayru",
@@ -948,7 +1015,8 @@ const DATA = {
         -188
       ],
       "note": "Wetland Stable; Cryonis puzzle.",
-      "core": false
+      "core": false,
+      "walkthrough": "kaya-wan"
     },
     {
       "region": "Lanayru",
@@ -958,7 +1026,8 @@ const DATA = {
         377
       ],
       "note": "Clear thorns; water level puzzle.",
-      "core": false
+      "core": false,
+      "walkthrough": "sheh-rata"
     },
     {
       "region": "Lanayru",
@@ -968,7 +1037,8 @@ const DATA = {
         518
       ],
       "note": "Zora’s Domain; use Cryonis and Stasis.",
-      "core": false
+      "core": false,
+      "walkthrough": "ne-ez-yohma"
     },
     {
       "region": "Lanayru",
@@ -978,7 +1048,8 @@ const DATA = {
         -403
       ],
       "note": "Light five torches around the rotating cube.",
-      "core": false
+      "core": false,
+      "walkthrough": "rucco-maag"
     },
     {
       "region": "Gerudo / south",
@@ -988,7 +1059,8 @@ const DATA = {
         -2422
       ],
       "note": "Gerudo Canyon entrance; moving conveyors.",
-      "core": false
+      "core": false,
+      "walkthrough": "jee-noh"
     },
     {
       "region": "Gerudo / south",
@@ -998,7 +1070,8 @@ const DATA = {
         -2300
       ],
       "note": "Gerudo Canyon Stable; electricity puzzle.",
-      "core": false
+      "core": false,
+      "walkthrough": "kay-noh"
     },
     {
       "region": "Gerudo / south",
@@ -1008,7 +1081,8 @@ const DATA = {
         -2819
       ],
       "note": "Gerudo Town; connect electrical circuits.",
-      "core": false
+      "core": false,
+      "walkthrough": "daqo-chisay"
     },
     {
       "region": "Gerudo / south",
@@ -1018,7 +1092,8 @@ const DATA = {
         -2163
       ],
       "note": "Electrical lift puzzle.",
-      "core": false
+      "core": false,
+      "walkthrough": "dako-tah"
     },
     {
       "region": "Gerudo / south",
@@ -1028,7 +1103,8 @@ const DATA = {
         -1222
       ],
       "note": "Melt ice outside, carry ice block through fire puzzle.",
-      "core": false
+      "core": false,
+      "walkthrough": "kuh-takkar"
     },
     {
       "region": "Gerudo / south",
@@ -1038,7 +1114,8 @@ const DATA = {
         -3525
       ],
       "note": "Highland Stable; metal doors and Magnesis.",
-      "core": false
+      "core": false,
+      "walkthrough": "ka-o-makagh"
     },
     {
       "region": "Gerudo / south",
@@ -1048,7 +1125,8 @@ const DATA = {
         -3614
       ],
       "note": "Lakeside Stable; bomb the rocks and use Stasis on tilting platforms.",
-      "core": false
+      "core": false,
+      "walkthrough": "shai-utoh"
     },
     {
       "region": "Central / west",
@@ -1058,7 +1136,8 @@ const DATA = {
         593
       ],
       "note": "Two orbs and a launch platform.",
-      "core": false
+      "core": false,
+      "walkthrough": "zalta-wa"
     },
     {
       "region": "Lanayru",
@@ -1068,7 +1147,8 @@ const DATA = {
         292
       ],
       "note": "Minor Test of Strength.",
-      "core": false
+      "core": false,
+      "walkthrough": "soh-kofi"
     },
     {
       "name": "Tu Ka’loh",
@@ -1078,7 +1158,8 @@ const DATA = {
         3710
       ],
       "note": "Lomei Labyrinth Island",
-      "core": false
+      "core": false,
+      "walkthrough": "tu-ka-loh"
     }
   ],
   "materials": [

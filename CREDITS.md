@@ -39,3 +39,7 @@ Original supplied guide content was edited into shorter acquisition instructions
 - [Ancient Horse Gear](https://www.thonky.com/zelda-breath-of-the-wild/ancient-horse-gear): Satori tree and Malanya Spring; Epona and Giant Horse cannot wear the gear.
 - [Lynel Safari](https://zeldawiki.wiki/wiki/Lynel_Safari): photo of a red-maned Lynel; fighting it is unnecessary.
 - [The Eighth Heroine](https://questfern.com/botw/guides/the-eighth-heroine/) and [The Forgotten Sword](https://www.zeldadungeon.net/wiki/The_Forgotten_Sword): full Gerudo outfit, Camera Rune, quest order and photograph subjects. The Faron DLC stops are grouped before the Gerudo leg. The optional Stealth Set ★★ upgrade is placed after Kaysa and the climbing kit, so both required fairies are already awake. Snow Boots now locate the actual reward giver rather than an unrelated shrine near Gerudo Summit.
+
+## Native walkthroughs and diagrams
+
+Original text and schematic SVG diagrams were added on 6 December 2026. [WALKTHROUGHS.md](WALKTHROUGHS.md) records the replacement audit, source references, scope and orientation decisions. The guide stores all required instructions and all 42 checklist shrine solutions locally. Sources remain optional attribution. No third-party guide images or screenshots are hotlinked or redistributed.

@@ -1,0 +1,40 @@
+// Native content integrity. Uses only Node's standard library.
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..');
+const read=name=>fs.readFileSync(path.join(root,name),'utf8');
+const model=vm.runInNewContext(read('guide-data.js')+'\n'+read('walkthroughs.js')+'\n({DATA,WALKTHROUGHS})');
+const {DATA,WALKTHROUGHS}=model;
+const linked=['plateau','bandanna','gale','camera','boots','gear','climb2','zora','sand','snow','cycle'];
+for(const id of linked){const s=DATA.steps.find(s=>s.id===id);assert.ok(s.walkthroughs.length>0,`Missing native replacement: ${id}`);assert.ok(s.source?.startsWith('https://'));assert.equal(s.link,undefined)}
+const visited=new Set();
+function visit(id,ancestors=[]){
+  assert.ok(WALKTHROUGHS[id],`Unknown walkthrough ${id}`);assert.ok(!ancestors.includes(id),`Cycle ${id}`);
+  const entry=WALKTHROUGHS[id];visited.add(id);
+  assert.ok(entry.steps.length||entry.children.length,`Empty walkthrough ${id}`);
+  for(const text of entry.steps)assert.ok(text.length>30,`Unhelpful step ${id}`);
+  for(const url of entry.sources)assert.equal(new URL(url).protocol,'https:');
+  for(const place of entry.locations){assert.equal(place.xy.length,2);assert.ok(place.label.length>3);assert.ok(place.xy.every(Number.isFinite));assert.ok(place.xy[0]>=-4896&&place.xy[0]<=5120&&place.xy[1]>=-4180&&place.xy[1]<=4008)}
+  if(entry.diagram){assert.match(entry.diagram,/^[a-z-]+$/);const svg=read(`assets/diagrams/${entry.diagram}.svg`);assert.ok(svg.includes('<title'));assert.ok(!/<image|<script|https?:\/\//.test(svg.replace('http://www.w3.org/2000/svg','')))}
+  entry.children.forEach(child=>visit(child,[...ancestors,id]));
+}
+DATA.steps.forEach(step=>step.walkthroughs.forEach(id=>visit(id)));
+assert.equal(DATA.shrines.length,42);
+DATA.shrines.forEach(shrine=>{assert.ok(shrine.walkthrough);visit(shrine.walkthrough);assert.ok(WALKTHROUGHS[shrine.walkthrough].locations.some(p=>JSON.stringify(p.xy)===JSON.stringify(shrine.xy)))});
+assert.equal(visited.size,Object.keys(WALKTHROUGHS).length,'Unreachable native section');
+for(const id of ['yowaka-ita','rohta-chigah','ruvo-korbah','etsu-korima','shira-gomar','kiah-toza','noe-rajee','kee-dafunia','sato-koda','mah-eliya','kamia-omuna','sharo-lun','rinu-honika','keive-tala','takama-shiri','kihiro-moh'])assert.ok(visited.has(id));
+assert.deepEqual(Array.from(WALKTHROUGHS['climbing-upgrades'].locations[1].xy),[-3538.73,746.06]);
+assert.deepEqual(Array.from(WALKTHROUGHS['highland-photos'].locations[2].xy),[-3966.65,-969.19]);
+const offline=vm.runInNewContext(read('offline-manifest.js')+'\n({OFFLINE_VERSION,OFFLINE_FILES})');
+const listed=new Set(offline.OFFLINE_FILES);let bytes=0;
+for(const name of listed){assert.ok(!name.startsWith('/')&&!name.includes('..')&&!name.includes('://'));if(name==='./')continue;bytes+=fs.statSync(path.join(root,name)).size;}
+for(const name of ['index.html','app.js','style.css','guide-data.js','walkthroughs.js','credits.html','WALKTHROUGHS.md'])assert.ok(listed.has(name));
+function assets(dir){for(const file of fs.readdirSync(path.join(root,dir),{withFileTypes:true})){const n=dir+'/'+file.name;if(file.isDirectory())assets(n);else if(!file.name.startsWith('.'))assert.ok(listed.has(n),`Offline asset missing: ${n}`)}}assets('assets');
+const digest=crypto.createHash('sha256');for(const name of ['sw.js',...offline.OFFLINE_FILES.filter(n=>n!=='./')]){digest.update(name);digest.update(fs.readFileSync(path.join(root,name)))}assert.equal(offline.OFFLINE_VERSION,digest.digest('hex').slice(0,16),'Regenerate offline-manifest.js');
+assert.ok(bytes<3_000_000,`Offline payload unexpectedly large: ${bytes}`);
+assert.ok(!/https?:\/\//.test(read('index.html').replace('http://www.w3.org/2000/svg','')));
+assert.ok(!/url\(['"]?https?:/.test(read('style.css')));
+console.log(`PASS content: ${linked.length} replacements, ${visited.size} reachable sections, 42 shrine solutions, 16 DLC shrines, ${listed.size} offline resources (${bytes} bytes)`);

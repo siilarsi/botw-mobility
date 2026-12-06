@@ -21,7 +21,7 @@ async function run(browser,mobile){
   const stored=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),KEY);
   async function check(label,work){await work();checks.push(label);console.log(`PASS ${name}: ${label}`)}
   async function tab(name){await activate(page.getByRole('tab',{name,exact:true}));await page.waitForFunction(name=>!document.querySelector(`#${name.toLowerCase()}-view`).hidden,name)}
-  async function objective(id){await tab('Guide');if(!await page.locator(`#objective-${id}`).evaluate(e=>e.open))await activate(page.locator(`#objective-${id} summary`));await page.waitForFunction(id=>document.querySelector(`#objective-${id}`).open&&selected===id,id)}
+  async function objective(id){await tab('Guide');if(!await page.locator(`#objective-${id}`).evaluate(e=>e.open))await activate(page.locator(`#objective-${id} > summary`));await page.waitForFunction(id=>document.querySelector(`#objective-${id}`).open&&selected===id,id)}
   async function stamina(){await activate(page.locator('#stamina-open'));assert.equal(await page.locator('#stamina-dialog').evaluate(e=>e.open),true)}
   const mapState=()=>page.evaluate(()=>({center:[...center],scale:mapScale}));
   try{
@@ -65,7 +65,7 @@ async function run(browser,mobile){
       assert.equal((await stored()).done.bridle,true);assert.equal((await stored()).skipped.bridle,undefined);
     });
     await check('Guide/Map tabs, keyboard navigation and preserved Guide scroll',async()=>{
-      await page.locator('#objective-zora summary').scrollIntoViewIfNeeded();
+      await page.locator('#objective-zora > summary').scrollIntoViewIfNeeded();
       const y=await page.evaluate(()=>scrollY);assert.ok(y>300);
       await tab('Map');assert.equal(await page.locator('#guide-view').isVisible(),false);
       await tab('Guide');assert.ok(Math.abs((await page.evaluate(()=>scrollY))-y)<2);
@@ -177,7 +177,7 @@ async function run(browser,mobile){
       }
       const denied=await context.newPage();denied.on('pageerror',error=>errors.push(error.message));
       await denied.addInitScript(()=>{Storage.prototype.getItem=Storage.prototype.setItem=()=>{throw new DOMException('Denied','SecurityError')}});
-      await denied.goto(BASE);await denied.locator('#objective-plateau summary').click();
+      await denied.goto(BASE);await denied.locator('#objective-plateau > summary').click();
       const action=mobile?denied.locator('#objective-plateau [data-obtain]'):denied.locator('#desktop-detail [data-obtain]');await action.click();
       assert.equal(await denied.locator('#route-count').innerText(),'1 / 25');assert.equal(await denied.locator('#storage-error').isVisible(),true);await denied.close();
     });
