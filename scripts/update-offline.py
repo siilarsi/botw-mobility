@@ -4,7 +4,7 @@ from pathlib import Path
 import hashlib
 import json
 root = Path(__file__).resolve().parents[1]
-files = ['index.html', 'style.css', 'app.js', 'guide-data.js', 'walkthroughs.js', 'credits.html', 'CREDITS.md', 'WALKTHROUGHS.md']
+files = ['index.html', 'style.css', 'app.js', 'terrain.js', 'guide-data.js', 'walkthroughs.js', 'credits.html', 'CREDITS.md', 'WALKTHROUGHS.md']
 files += sorted(str(p.relative_to(root)) for p in (root / 'assets').rglob('*') if p.is_file() and not p.name.startswith('.'))
 digest = hashlib.sha256()
 for name in ['sw.js'] + files:

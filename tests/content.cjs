@@ -23,6 +23,10 @@ function visit(id,ancestors=[]){
 }
 DATA.steps.forEach(step=>step.walkthroughs.forEach(id=>visit(id)));
 assert.equal(DATA.shrines.length,42);
+assert.equal(DATA.steps.length,26);
+const milestoneIds=new Set();
+for(const step of DATA.steps)for(const m of step.milestones||[]){assert.ok(!milestoneIds.has(m.id));milestoneIds.add(m.id);assert.ok(WALKTHROUGHS[m.walkthrough]);}
+for(const shrine of DATA.shrines)assert.ok(DATA.phases[shrine.phase]);
 DATA.shrines.forEach(shrine=>{assert.ok(shrine.walkthrough);visit(shrine.walkthrough);assert.ok(WALKTHROUGHS[shrine.walkthrough].locations.some(p=>JSON.stringify(p.xy)===JSON.stringify(shrine.xy)))});
 assert.equal(visited.size,Object.keys(WALKTHROUGHS).length,'Unreachable native section');
 for(const id of ['yowaka-ita','rohta-chigah','ruvo-korbah','etsu-korima','shira-gomar','kiah-toza','noe-rajee','kee-dafunia','sato-koda','mah-eliya','kamia-omuna','sharo-lun','rinu-honika','keive-tala','takama-shiri','kihiro-moh'])assert.ok(visited.has(id));
@@ -31,7 +35,7 @@ assert.deepEqual(Array.from(WALKTHROUGHS['highland-photos'].locations[2].xy),[-3
 const offline=vm.runInNewContext(read('offline-manifest.js')+'\n({OFFLINE_VERSION,OFFLINE_FILES})');
 const listed=new Set(offline.OFFLINE_FILES);let bytes=0;
 for(const name of listed){assert.ok(!name.startsWith('/')&&!name.includes('..')&&!name.includes('://'));if(name==='./')continue;bytes+=fs.statSync(path.join(root,name)).size;}
-for(const name of ['index.html','app.js','style.css','guide-data.js','walkthroughs.js','credits.html','WALKTHROUGHS.md'])assert.ok(listed.has(name));
+for(const name of ['index.html','app.js','terrain.js','style.css','guide-data.js','walkthroughs.js','credits.html','WALKTHROUGHS.md'])assert.ok(listed.has(name));
 function assets(dir){for(const file of fs.readdirSync(path.join(root,dir),{withFileTypes:true})){const n=dir+'/'+file.name;if(file.isDirectory())assets(n);else if(!file.name.startsWith('.'))assert.ok(listed.has(n),`Offline asset missing: ${n}`)}}assets('assets');
 const digest=crypto.createHash('sha256');for(const name of ['sw.js',...offline.OFFLINE_FILES.filter(n=>n!=='./')]){digest.update(name);digest.update(fs.readFileSync(path.join(root,name)))}assert.equal(offline.OFFLINE_VERSION,digest.digest('hex').slice(0,16),'Regenerate offline-manifest.js');
 assert.ok(bytes<3_000_000,`Offline payload unexpectedly large: ${bytes}`);

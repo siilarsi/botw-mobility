@@ -441,3 +441,7 @@ The complete, editable instructions are in `walkthroughs.js`. Parent route secti
 
 - https://zeldawiki.wiki/wiki/Monk_Maz_Koshia
 - https://zeldacollection.de/en/walkthroughs/breath-of-the-wild/the-final-trial-monk-maz-koshia-and-master-cycle-zero/
+
+## Reader organization · 7 December 2026
+
+The 91 native sections and all 42 shrine solutions remain available through one reader. Shrines are associated with route chapters, including the two southern Faron shrines in Across Faron. Gale+ and Master Cycle are separate outcomes. The Ballad overview retains its instructions; its formerly nested branches are now attached to the appropriate outcome. Meaningful milestones reference walkthrough sections directly, without checkboxes for puzzle instructions. Historical combined completion/skip states migrate to both rewards.

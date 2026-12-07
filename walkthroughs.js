@@ -1428,15 +1428,7 @@ const WALKTHROUGHS = {
       "After the fourth shrine, your health returns and four monuments appear. Start Revali’s branch for Gale+, or do the four songs in any order. Each song needs three shrines, then an illusory Blight rematch at its Divine Beast.",
       "After all four songs, return to the Resurrection pedestal for the Final Trial. Defeat Maz Koshia to receive the Master Cycle rune. Select it like another rune; refuel by holding ordinary materials such as apples and placing them in its tank. It cannot be used in Gerudo Desert or Death Mountain."
     ],
-    "children": [
-      "opening-trials",
-      "revali-song",
-      "mipha-song",
-      "daruk-song",
-      "urbosa-song",
-      "final-trial",
-      "maz-koshia"
-    ],
+    "children": [],
     "sources": [
       "https://zeldawiki.wiki/wiki/EX_The_Champions%27_Ballad",
       "https://zeldawiki.wiki/wiki/One-Hit_Obliterator",

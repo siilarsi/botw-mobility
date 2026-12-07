@@ -11,9 +11,10 @@
   <link rel="stylesheet" href="style.css">
   <script src="guide-data.js" defer></script>
   <script src="walkthroughs.js" defer></script>
+  <script src="terrain.js" defer></script>
   <script src="app.js" defer></script>
 </head>
-<body>
+<body data-mode="route">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
     <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zm6-2v16m6-14v16"/></symbol>
     <symbol id="i-guide" viewBox="0 0 24 24"><path d="M4 3h12a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3zm0 15a3 3 0 0 1 3-3h12M8 7h7m-7 4h5"/></symbol>
@@ -21,44 +22,43 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
     <symbol id="i-focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></symbol>
     <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
     <symbol id="i-glide" viewBox="0 0 48 48"><path d="M5 21Q24 1 43 21L31 24l-7-8-7 8Z"/><path d="m6 21 18 19 18-19M24 16v24M17 24l7 16 7-16"/></symbol>
   </defs></svg>
   <noscript><p class="noscript">This guide needs JavaScript to display objectives and remember your progress.</p></noscript>
-  <section id="guide-view" role="tabpanel" aria-labelledby="guide-tab">
-    <header class="masthead">
-      <a class="wordmark" href="#" aria-label="Mobility guide, current objective"><svg class="emblem"><use href="#i-glide"/></svg><span><span class="eyebrow">Breath of the Wild</span><h1>Mobility</h1></span></a>
-      <div class="journey-status"><span id="route-count" aria-label="Objectives acquired">0 / 25</span><span class="status-divider"></span><button id="stamina-open" class="stamina-trigger" aria-label="Stamina: 1.0 wheels" aria-haspopup="dialog"><svg class="stamina-icon" viewBox="0 0 36 36" aria-hidden="true"><circle class="wheel-track" cx="18" cy="18" r="13"/><circle class="wheel-fill" cx="18" cy="18" r="13"/></svg><span id="wheel-count">1.0</span></button></div>
-    </header>
-    <p id="storage-error" class="storage-error" role="alert" hidden>Progress cannot be saved in this browser.</p>
-    <main class="journal">
-      <div id="objective-list" aria-label="Mobility route"></div>
-      <aside id="desktop-detail" aria-label="Selected objective"></aside>
-    </main>
-    <footer class="colophon"><a href="credits.html">Sources & credits</a></footer>
-  </section>
-  <section id="map-view" role="tabpanel" aria-labelledby="map-tab" hidden>
+  <div id="storage-error" role="alert" hidden>Progress cannot be saved in this browser.</div>
+  <main class="workspace">
+    <section id="route-view" aria-label="Mobility route">
+      <div id="route-scroll" tabindex="-1">
+        <div class="route-shell">
+          <header class="masthead">
+            <a class="wordmark" href="#" aria-label="Mobility route"><svg class="emblem"><use href="#i-glide"/></svg><span><span class="eyebrow">Breath of the Wild</span><h1>Mobility</h1></span></a>
+            <div class="journey-status"><span id="route-count"></span><button id="stamina-open" class="stamina-trigger" aria-label="Stamina"><svg class="stamina-icon" viewBox="0 0 36 36" aria-hidden="true"><circle class="wheel-track" cx="18" cy="18" r="13"/><circle class="wheel-fill" cx="18" cy="18" r="13"/></svg><span id="wheel-count"></span></button></div>
+          </header>
+          <div id="objective-list"></div>
+          <footer class="colophon"><a href="credits.html">Sources & credits</a></footer>
+        </div>
+      </div>
+    </section>
+    <section id="reader-view" aria-labelledby="reader-title" hidden>
+      <header class="reader-header"><p id="reader-context"></p><h2 id="reader-title" tabindex="-1"></h2><p id="reader-location"></p></header>
+      <div id="reader-scroll" tabindex="0"><div id="reader-content"></div></div>
+    </section>
+  </main>
+  <section id="map-view" aria-labelledby="map-location" hidden>
     <div id="terrain-map" role="region" aria-label="Interactive terrain map of Hyrule" tabindex="0">
-      <canvas id="map-canvas" aria-hidden="true"></canvas>
-      <div id="map-markers"></div>
-      <div class="map-heading"><h2 id="map-location">Great Plateau</h2><div id="map-context" hidden></div></div>
-      <div class="north" aria-hidden="true"><span>N</span><svg viewBox="0 0 20 30"><path d="m10 2 7 24-7-5-7 5Z"/></svg></div>
-      <div class="map-controls"><button data-zoom="in" class="icon-button" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button><button data-zoom="out" class="icon-button" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button><button data-zoom="fit" class="icon-button" aria-label="Show entire route"><svg><use href="#i-focus"/></svg></button></div>
-      <p id="map-error" class="map-error" hidden>Terrain could not load. <button id="map-retry">Retry</button></p>
-      <a class="map-credit" href="credits.html#terrain">Terrain: Curious Maker · CC BY-NC</a>
+      <canvas id="map-canvas" aria-hidden="true"></canvas><div id="map-markers"></div>
     </div>
+    <div class="map-heading"><h2 id="map-location">Route map</h2><p id="map-selected" aria-live="polite"></p></div>
+    <div class="north" aria-hidden="true"><span>N</span><svg viewBox="0 0 20 30"><path d="m10 2 7 24-7-5-7 5Z"/></svg></div>
+    <div class="map-controls"><button data-zoom="in" class="icon-button" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button><button data-zoom="out" class="icon-button" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button><button data-zoom="fit" class="icon-button" aria-label="Show entire route"><svg><use href="#i-fit"/></svg></button></div>
+    <p id="map-error" class="map-error" hidden>Terrain could not load. <button id="map-retry">Retry</button></p>
+    <a class="map-credit" href="credits.html#terrain">Terrain: Curious Maker · CC BY-NC</a>
   </section>
-  <nav class="view-switch" aria-label="Guide views"><div role="tablist" aria-label="Guide views"><button id="guide-tab" role="tab" aria-selected="true" aria-controls="guide-view" data-view="guide"><svg><use href="#i-guide"/></svg><span>Guide</span></button><button id="map-tab" role="tab" aria-selected="false" aria-controls="map-view" data-view="map" tabindex="-1"><svg><use href="#i-map"/></svg><span>Map</span></button></div></nav>
-  <dialog id="stamina-dialog" aria-labelledby="stamina-title">
-    <div class="dialog-header"><h2 id="stamina-title">Stamina</h2><button class="icon-button" id="stamina-close" aria-label="Close stamina"><svg><use href="#i-close"/></svg></button></div>
-    <div id="stamina-content"></div>
-  </dialog>
-  <dialog id="walkthrough-dialog" aria-labelledby="walkthrough-title">
-    <div class="dialog-header"><h2 id="walkthrough-title"></h2><button class="icon-button" id="walkthrough-close" aria-label="Close walkthrough"><svg><use href="#i-close"/></svg></button></div>
-    <div id="walkthrough-content"></div>
-  </dialog>
+  <nav class="view-switch" aria-label="Guide navigation"><div><button id="route-button"><svg aria-hidden="true"><use href="#i-guide"/></svg><span>Route</span></button><button id="context-button"><svg aria-hidden="true"><use href="#i-map"/></svg><span>Map</span></button></div></nav>
   <div id="announcements" class="sr-only" role="status" aria-live="polite"></div>
 </body>
 </html>

@@ -239,7 +239,24 @@ const DATA = {
         "medoh-boarding",
         "medoh-terminals"
       ],
-      "source": "https://questfern.com/botw/guides/vah-medoh-walkthrough/"
+      "source": "https://questfern.com/botw/guides/vah-medoh-walkthrough/",
+      "milestones": [
+        {
+          "id": "gale.board",
+          "label": "Vah Medoh boarded",
+          "walkthrough": "medoh-boarding"
+        },
+        {
+          "id": "gale.terminals",
+          "label": "Five terminals activated",
+          "walkthrough": "medoh-terminals"
+        },
+        {
+          "id": "gale.reward",
+          "label": "Revali’s Gale acquired",
+          "walkthrough": "windblight"
+        }
+      ]
     },
     {
       "id": "camera",
@@ -666,22 +683,21 @@ const DATA = {
       ]
     },
     {
-      "id": "cycle",
+      "id": "galeplus",
       "phase": 8,
-      "title": "Revali’s Gale+ & Master Cycle",
-      "loc": "Shrine of Resurrection · Great Plateau",
+      "title": "Revali’s Gale+",
+      "loc": "Vah Medoh · Rito Village",
       "xy": [
-        -1063.7,
-        -1829.5
+        -3628.5,
+        1810.5
       ],
-      "benefit": "Two-minute Gale recharge. A summonable motorcycle.",
+      "benefit": "Recharge Gale in two minutes.",
       "tasks": [
-        "Return to the Shrine of Resurrection to begin The Champions’ Ballad. Clear the four One-Hit Obliterator trials on the Plateau.",
-        "Complete EX Champion Revali’s Song: the monument’s three challenges, three shrines and Windblight rematch unlock Revali’s Gale+.",
-        "Finish the other Champion songs and the final dungeon under the Shrine of Resurrection. Defeat Monk Maz Koshia for Master Cycle Zero.",
-        "Summon it with its rune. Hold materials from the inventory and place them in the tank to refuel."
+        "Return to the Shrine of Resurrection. Take the One-Hit Obliterator and clear its four marked camps and shrines.",
+        "Visit Revali’s monument south of Rito Village. Complete its three challenges and shrines.",
+        "Return to Vah Medoh and defeat the illusory Windblight. Receive Revali’s Gale+."
       ],
-      "tip": "This requires substantial story progress. The rest of the mobility toolkit is available without the other Divine Beasts.",
+      "tip": "The other Champion songs and Master Cycle can wait. If you have not freed all four Divine Beasts, use the prerequisite routes below.",
       "cost": "",
       "dlc": true,
       "requires": [
@@ -692,10 +708,88 @@ const DATA = {
       "clears": [],
       "materials": [],
       "walkthroughs": [
+        "opening-trials",
+        "revali-song",
         "other-beasts",
         "ballad"
       ],
-      "source": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/the-champions-ballad/"
+      "source": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/the-champions-ballad/",
+      "milestones": [
+        {
+          "id": "galeplus.plateau",
+          "label": "Plateau trials cleared",
+          "walkthrough": "opening-trials"
+        },
+        {
+          "id": "galeplus.reward",
+          "label": "Revali’s Gale+ acquired",
+          "walkthrough": "revali-song"
+        }
+      ]
+    },
+    {
+      "id": "cycle",
+      "phase": 8,
+      "title": "Master Cycle Zero",
+      "loc": "Shrine of Resurrection · Great Plateau",
+      "xy": [
+        -1063.7,
+        -1829.5
+      ],
+      "benefit": "Summon a motorcycle. Refuel with materials.",
+      "tasks": [
+        "After the Plateau trials and Revali’s Song, finish Mipha’s, Daruk’s and Urbosa’s songs. Each requires three challenges, three shrines and a Blight rematch.",
+        "Return to the Shrine of Resurrection pedestal for the Final Trial. Activate its four terminals and defeat Monk Maz Koshia.",
+        "Select the Master Cycle rune to summon it. Hold ordinary materials from the inventory and place them in its tank to refuel."
+      ],
+      "tip": "The Cycle cannot be summoned in Gerudo Desert or Death Mountain. Common apples are sufficient fuel.",
+      "cost": "",
+      "dlc": true,
+      "requires": [
+        "Expansion Pass",
+        "Revali’s Gale+"
+      ],
+      "optional": true,
+      "clears": [],
+      "materials": [],
+      "walkthroughs": [
+        "mipha-song",
+        "daruk-song",
+        "urbosa-song",
+        "final-trial",
+        "maz-koshia"
+      ],
+      "source": "https://www.zeldadungeon.net/breath-of-the-wild-walkthrough/the-champions-ballad/",
+      "related": [
+        "galeplus"
+      ],
+      "milestones": [
+        {
+          "id": "cycle.mipha",
+          "label": "Mipha’s Grace+ acquired",
+          "walkthrough": "mipha-song"
+        },
+        {
+          "id": "cycle.daruk",
+          "label": "Daruk’s Protection+ acquired",
+          "walkthrough": "daruk-song"
+        },
+        {
+          "id": "cycle.urbosa",
+          "label": "Urbosa’s Fury+ acquired",
+          "walkthrough": "urbosa-song"
+        },
+        {
+          "id": "cycle.dungeon",
+          "label": "Final Trial cleared",
+          "walkthrough": "final-trial"
+        },
+        {
+          "id": "cycle.reward",
+          "label": "Master Cycle Zero acquired",
+          "walkthrough": "maz-koshia"
+        }
+      ]
     }
   ],
   "shrines": [
@@ -708,7 +802,8 @@ const DATA = {
       ],
       "note": "Magnesis. Mandatory.",
       "core": true,
-      "walkthrough": "oman-au"
+      "walkthrough": "oman-au",
+      "phase": 1
     },
     {
       "region": "Great Plateau",
@@ -719,7 +814,8 @@ const DATA = {
       ],
       "note": "Remote Bombs. Mandatory.",
       "core": true,
-      "walkthrough": "ja-baij"
+      "walkthrough": "ja-baij",
+      "phase": 1
     },
     {
       "region": "Great Plateau",
@@ -730,7 +826,8 @@ const DATA = {
       ],
       "note": "Stasis. Mandatory.",
       "core": true,
-      "walkthrough": "owa-daim"
+      "walkthrough": "owa-daim",
+      "phase": 1
     },
     {
       "region": "Great Plateau",
@@ -741,7 +838,8 @@ const DATA = {
       ],
       "note": "Cryonis. Mandatory.",
       "core": true,
-      "walkthrough": "keh-namut"
+      "walkthrough": "keh-namut",
+      "phase": 1
     },
     {
       "region": "Dueling Peaks",
@@ -752,7 +850,8 @@ const DATA = {
       ],
       "note": "Use fans and paraglider.",
       "core": false,
-      "walkthrough": "bosh-kala"
+      "walkthrough": "bosh-kala",
+      "phase": 2
     },
     {
       "region": "Dueling Peaks",
@@ -763,7 +862,8 @@ const DATA = {
       ],
       "note": "Bandanna chest. Timing puzzle.",
       "core": true,
-      "walkthrough": "ree-dahee"
+      "walkthrough": "ree-dahee",
+      "phase": 2
     },
     {
       "region": "Dueling Peaks",
@@ -774,7 +874,8 @@ const DATA = {
       ],
       "note": "Use Cryonis on waterfalls.",
       "core": false,
-      "walkthrough": "ha-dahamar"
+      "walkthrough": "ha-dahamar",
+      "phase": 2
     },
     {
       "region": "Dueling Peaks",
@@ -785,7 +886,8 @@ const DATA = {
       ],
       "note": "Combat tutorial. Shield chest.",
       "core": false,
-      "walkthrough": "ta-loh-naeg"
+      "walkthrough": "ta-loh-naeg",
+      "phase": 2
     },
     {
       "region": "Dueling Peaks",
@@ -796,7 +898,8 @@ const DATA = {
       ],
       "note": "Bomb the riverside rock wall; motion puzzle.",
       "core": false,
-      "walkthrough": "toto-sah"
+      "walkthrough": "toto-sah",
+      "phase": 2
     },
     {
       "region": "Dueling Peaks",
@@ -807,7 +910,8 @@ const DATA = {
       ],
       "note": "Twin Memories: note this shrine’s pattern and use the pattern from the opposite shrine.",
       "core": false,
-      "walkthrough": "shee-vaneer"
+      "walkthrough": "shee-vaneer",
+      "phase": 2
     },
     {
       "region": "Dueling Peaks",
@@ -818,7 +922,8 @@ const DATA = {
       ],
       "note": "Twin Memories: swap patterns with Shee Vaneer.",
       "core": false,
-      "walkthrough": "shee-venath"
+      "walkthrough": "shee-venath",
+      "phase": 2
     },
     {
       "region": "Dueling Peaks",
@@ -829,7 +934,8 @@ const DATA = {
       ],
       "note": "Avoid stepping on the flowers; Cryonis inside.",
       "core": false,
-      "walkthrough": "hila-rao"
+      "walkthrough": "hila-rao",
+      "phase": 2
     },
     {
       "region": "Central / west",
@@ -840,7 +946,8 @@ const DATA = {
       ],
       "note": "Outskirt Stable; use the switch to rotate the room.",
       "core": false,
-      "walkthrough": "rota-ooh"
+      "walkthrough": "rota-ooh",
+      "phase": 3
     },
     {
       "region": "Central / west",
@@ -851,7 +958,8 @@ const DATA = {
       ],
       "note": "Riverside Stable; stack metal blocks with Magnesis.",
       "core": false,
-      "walkthrough": "wahgo-katta"
+      "walkthrough": "wahgo-katta",
+      "phase": 3
     },
     {
       "region": "Central / west",
@@ -862,7 +970,8 @@ const DATA = {
       ],
       "note": "Trial of Power; physics puzzles, longer optional stop.",
       "core": false,
-      "walkthrough": "kaam-ya-tak"
+      "walkthrough": "kaam-ya-tak",
+      "phase": 3
     },
     {
       "region": "Central / west",
@@ -873,7 +982,8 @@ const DATA = {
       ],
       "note": "Satori Mountain; Magnesis and moving platforms.",
       "core": false,
-      "walkthrough": "mogg-latan"
+      "walkthrough": "mogg-latan",
+      "phase": 3
     },
     {
       "region": "Central / west",
@@ -884,7 +994,8 @@ const DATA = {
       ],
       "note": "Tabantha Bridge Stable; launch the orb with Stasis.",
       "core": false,
-      "walkthrough": "shae-loya"
+      "walkthrough": "shae-loya",
+      "phase": 3
     },
     {
       "region": "Rito / northwest",
@@ -895,7 +1006,8 @@ const DATA = {
       ],
       "note": "Rito Village; windmill puzzle.",
       "core": false,
-      "walkthrough": "akh-va-quot"
+      "walkthrough": "akh-va-quot",
+      "phase": 3
     },
     {
       "region": "Rito / northwest",
@@ -906,7 +1018,8 @@ const DATA = {
       ],
       "note": "Flight Range approach; use fans and paraglider.",
       "core": false,
-      "walkthrough": "sha-warvo"
+      "walkthrough": "sha-warvo",
+      "phase": 3
     },
     {
       "region": "Rito / northwest",
@@ -917,7 +1030,8 @@ const DATA = {
       ],
       "note": "West of Tabantha Tower; wind puzzle with Korok Leaf.",
       "core": false,
-      "walkthrough": "kah-okeo"
+      "walkthrough": "kah-okeo",
+      "phase": 3
     },
     {
       "region": "Rito / northwest",
@@ -928,7 +1042,8 @@ const DATA = {
       ],
       "note": "Tanagar Canyon; rolling boulder puzzle.",
       "core": false,
-      "walkthrough": "dunba-taag"
+      "walkthrough": "dunba-taag",
+      "phase": 3
     },
     {
       "region": "Rito / northwest",
@@ -939,7 +1054,8 @@ const DATA = {
       ],
       "note": "Snowfield Stable; wind and metal block puzzle.",
       "core": false,
-      "walkthrough": "rin-oyaa"
+      "walkthrough": "rin-oyaa",
+      "phase": 3
     },
     {
       "region": "Hateno",
@@ -950,7 +1066,8 @@ const DATA = {
       ],
       "note": "Hateno Village; motion-control maze.",
       "core": false,
-      "walkthrough": "myahm-agana"
+      "walkthrough": "myahm-agana",
+      "phase": 4
     },
     {
       "region": "Hateno",
@@ -961,7 +1078,8 @@ const DATA = {
       ],
       "note": "Bomb the cave entrance; Climbing Boots.",
       "core": true,
-      "walkthrough": "tahno-o-ah"
+      "walkthrough": "tahno-o-ah",
+      "phase": 4
     },
     {
       "region": "Hateno",
@@ -972,7 +1090,8 @@ const DATA = {
       ],
       "note": "Major Test of Strength; Climbing Gear.",
       "core": true,
-      "walkthrough": "chaas-qeta"
+      "walkthrough": "chaas-qeta",
+      "phase": 4
     },
     {
       "region": "Hateno",
@@ -983,7 +1102,8 @@ const DATA = {
       ],
       "note": "Behind waterfall at Lanayru Promenade; three chests.",
       "core": false,
-      "walkthrough": "dow-na-eh"
+      "walkthrough": "dow-na-eh",
+      "phase": 4
     },
     {
       "region": "Hateno",
@@ -994,7 +1114,8 @@ const DATA = {
       ],
       "note": "Cursed Statue: shoot glowing eyes at night.",
       "core": false,
-      "walkthrough": "kam-urog"
+      "walkthrough": "kam-urog",
+      "phase": 4
     },
     {
       "region": "Lanayru",
@@ -1005,7 +1126,8 @@ const DATA = {
       ],
       "note": "Use Magnesis scoop for floating balls.",
       "core": false,
-      "walkthrough": "daka-tuss"
+      "walkthrough": "daka-tuss",
+      "phase": 5
     },
     {
       "region": "Lanayru",
@@ -1016,7 +1138,8 @@ const DATA = {
       ],
       "note": "Wetland Stable; Cryonis puzzle.",
       "core": false,
-      "walkthrough": "kaya-wan"
+      "walkthrough": "kaya-wan",
+      "phase": 5
     },
     {
       "region": "Lanayru",
@@ -1027,7 +1150,8 @@ const DATA = {
       ],
       "note": "Clear thorns; water level puzzle.",
       "core": false,
-      "walkthrough": "sheh-rata"
+      "walkthrough": "sheh-rata",
+      "phase": 5
     },
     {
       "region": "Lanayru",
@@ -1038,7 +1162,8 @@ const DATA = {
       ],
       "note": "Zora’s Domain; use Cryonis and Stasis.",
       "core": false,
-      "walkthrough": "ne-ez-yohma"
+      "walkthrough": "ne-ez-yohma",
+      "phase": 5
     },
     {
       "region": "Lanayru",
@@ -1049,7 +1174,8 @@ const DATA = {
       ],
       "note": "Light five torches around the rotating cube.",
       "core": false,
-      "walkthrough": "rucco-maag"
+      "walkthrough": "rucco-maag",
+      "phase": 5
     },
     {
       "region": "Gerudo / south",
@@ -1060,7 +1186,8 @@ const DATA = {
       ],
       "note": "Gerudo Canyon entrance; moving conveyors.",
       "core": false,
-      "walkthrough": "jee-noh"
+      "walkthrough": "jee-noh",
+      "phase": 7
     },
     {
       "region": "Gerudo / south",
@@ -1071,7 +1198,8 @@ const DATA = {
       ],
       "note": "Gerudo Canyon Stable; electricity puzzle.",
       "core": false,
-      "walkthrough": "kay-noh"
+      "walkthrough": "kay-noh",
+      "phase": 7
     },
     {
       "region": "Gerudo / south",
@@ -1082,7 +1210,8 @@ const DATA = {
       ],
       "note": "Gerudo Town; connect electrical circuits.",
       "core": false,
-      "walkthrough": "daqo-chisay"
+      "walkthrough": "daqo-chisay",
+      "phase": 7
     },
     {
       "region": "Gerudo / south",
@@ -1093,7 +1222,8 @@ const DATA = {
       ],
       "note": "Electrical lift puzzle.",
       "core": false,
-      "walkthrough": "dako-tah"
+      "walkthrough": "dako-tah",
+      "phase": 7
     },
     {
       "region": "Gerudo / south",
@@ -1104,10 +1234,11 @@ const DATA = {
       ],
       "note": "Melt ice outside, carry ice block through fire puzzle.",
       "core": false,
-      "walkthrough": "kuh-takkar"
+      "walkthrough": "kuh-takkar",
+      "phase": 7
     },
     {
-      "region": "Gerudo / south",
+      "region": "Faron",
       "name": "Ka’o Makagh",
       "xy": [
         523,
@@ -1115,10 +1246,11 @@ const DATA = {
       ],
       "note": "Highland Stable; metal doors and Magnesis.",
       "core": false,
-      "walkthrough": "ka-o-makagh"
+      "walkthrough": "ka-o-makagh",
+      "phase": 6
     },
     {
-      "region": "Gerudo / south",
+      "region": "Faron",
       "name": "Shai Utoh",
       "xy": [
         1586,
@@ -1126,7 +1258,8 @@ const DATA = {
       ],
       "note": "Lakeside Stable; bomb the rocks and use Stasis on tilting platforms.",
       "core": false,
-      "walkthrough": "shai-utoh"
+      "walkthrough": "shai-utoh",
+      "phase": 6
     },
     {
       "region": "Central / west",
@@ -1137,7 +1270,8 @@ const DATA = {
       ],
       "note": "Two orbs and a launch platform.",
       "core": false,
-      "walkthrough": "zalta-wa"
+      "walkthrough": "zalta-wa",
+      "phase": 3
     },
     {
       "region": "Lanayru",
@@ -1148,7 +1282,8 @@ const DATA = {
       ],
       "note": "Minor Test of Strength.",
       "core": false,
-      "walkthrough": "soh-kofi"
+      "walkthrough": "soh-kofi",
+      "phase": 5
     },
     {
       "name": "Tu Ka’loh",
@@ -1159,7 +1294,8 @@ const DATA = {
       ],
       "note": "Lomei Labyrinth Island",
       "core": false,
-      "walkthrough": "tu-ka-loh"
+      "walkthrough": "tu-ka-loh",
+      "phase": 8
     }
   ],
   "materials": [
