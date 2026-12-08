@@ -2,11 +2,28 @@
   "width": 2504,
   "height": 2048,
   "tileSize": 256,
-  "maxLevel": 2,
+  "maxLevel": 3,
   "west": -4896,
   "east": 5120,
   "north": 4008,
   "south": -4180,
   "gameUnitsPerPixelX": 4.0,
-  "gameUnitsPerPixelY": 3.998046875
+  "gameUnitsPerPixelY": 3.998046875,
+  "source": "Nintendo in-game basemap via MrCheeze",
+  "sourceBounds": {
+    "west": -6000,
+    "east": 6000,
+    "north": 5000,
+    "south": -5000
+  },
+  "sourceSize": [
+    6000,
+    5000
+  ],
+  "sourceCrop": [
+    552,
+    496,
+    5560,
+    4590
+  ]
 }

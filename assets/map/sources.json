@@ -1,0 +1,226 @@
+{
+  "retrieved": "2026-12-08",
+  "coordinateConvention": "Source X east and Z south; local xy = [X,-Z]. No marker positions are hand-estimated. All points use in-game Static location markers, not interior shrine coordinates.",
+  "counts": {
+    "village": 12,
+    "stable": 15,
+    "shrine": 136,
+    "landmark": 1,
+    "tower": 15
+  },
+  "shrines": {
+    "base": 120,
+    "dlc": 16,
+    "nativeWalkthroughs": 58
+  },
+  "alignment": {
+    "existingShrines": [
+      [
+        "Jee Noh Shrine",
+        0.549
+      ],
+      [
+        "Zalta Wa Shrine",
+        0.456
+      ],
+      [
+        "Ne'ez Yohma Shrine",
+        0.188
+      ],
+      [
+        "Bosh Kala Shrine",
+        0.295
+      ],
+      [
+        "Owa Daim Shrine",
+        0.231
+      ],
+      [
+        "Kay Noh Shrine",
+        0.18
+      ],
+      [
+        "Kam Urog Shrine",
+        0.515
+      ],
+      [
+        "Toto Sah Shrine",
+        0.517
+      ],
+      [
+        "Rucco Maag Shrine",
+        0.707
+      ],
+      [
+        "Shee Vaneer Shrine",
+        0.403
+      ],
+      [
+        "Dow Na'eh Shrine",
+        0.233
+      ],
+      [
+        "Sheh Rata Shrine",
+        0.528
+      ],
+      [
+        "Rota Ooh Shrine",
+        0.364
+      ],
+      [
+        "Hila Rao Shrine",
+        0.262
+      ],
+      [
+        "Dako Tah Shrine",
+        0.377
+      ],
+      [
+        "Daka Tuss Shrine",
+        0.298
+      ],
+      [
+        "Akh Va'quot Shrine",
+        0.301
+      ],
+      [
+        "Shae Loya Shrine",
+        0.243
+      ],
+      [
+        "Oman Au Shrine",
+        0.592
+      ],
+      [
+        "Myahm Agana Shrine",
+        0.321
+      ],
+      [
+        "Kaam Ya'tak Shrine",
+        0.38
+      ],
+      [
+        "Ja Baij Shrine",
+        0.355
+      ],
+      [
+        "Rin Oyaa Shrine",
+        0.54
+      ],
+      [
+        "Kuh Takkar Shrine",
+        0.44
+      ],
+      [
+        "Shee Venath Shrine",
+        0.456
+      ],
+      [
+        "Ha Dahamar Shrine",
+        0.397
+      ],
+      [
+        "Ree Dahee Shrine",
+        0.123
+      ],
+      [
+        "Kaya Wan Shrine",
+        0.518
+      ],
+      [
+        "Shai Utoh Shrine",
+        0.375
+      ],
+      [
+        "Sha Warvo Shrine",
+        0.259
+      ],
+      [
+        "Ka'o Makagh Shrine",
+        0.328
+      ],
+      [
+        "Dunba Taag Shrine",
+        0.146
+      ],
+      [
+        "Wahgo Katta Shrine",
+        0.473
+      ],
+      [
+        "Mogg Latan Shrine",
+        0.399
+      ],
+      [
+        "Kah Okeo Shrine",
+        0.446
+      ],
+      [
+        "Daqo Chisay Shrine",
+        0.351
+      ],
+      [
+        "Keh Namut Shrine",
+        0.486
+      ],
+      [
+        "Soh Kofi Shrine",
+        0.48
+      ],
+      [
+        "Chaas Qeta Shrine",
+        0.512
+      ],
+      [
+        "Ta'loh Naeg Shrine",
+        0.252
+      ],
+      [
+        "Tu Ka'loh Shrine",
+        1.0
+      ],
+      [
+        "Tahno O'ah Shrine",
+        0.501
+      ]
+    ],
+    "maximumDifferenceWorldUnits": 1.0,
+    "basemap": "Source image full bounds [-6000,6000] east / [-5000,5000] north. Crop [552,496,5560,4590] maps to the existing terrain bounds [-4896,5120] / [-4180,4008]. No empirical offset or rotation. The 4094px crop is resampled to 4096px at level 3 (same north/south extent)."
+  },
+  "sources": [
+    {
+      "role": "static",
+      "url": "https://objmap.zeldamods.org/game_files/map_summary/MainField/static.json",
+      "sha256": "db50e3f1b36f7b6ad701f666c8266dd1d9a30f4dc1a5d66f1c4ca766cc12be02"
+    },
+    {
+      "role": "names",
+      "url": "https://objmap.zeldamods.org/game_files/text/StaticMsg/LocationMarker.json",
+      "sha256": "308965ed16ba7beffc31356d12e361d8f163fb2e29bc54e61d4eae6490b80dff"
+    },
+    {
+      "role": "dungeonNames",
+      "url": "https://objmap.zeldamods.org/game_files/text/StaticMsg/Dungeon.json",
+      "sha256": "e3999ac097acded5d2f94f1d7c262e26b38db9c672957d004b0396c6c632f068"
+    },
+    {
+      "role": "basemap",
+      "url": "https://raw.githubusercontent.com/MrCheeze/botw-object-map/29409e7a91374ceccf3906c3e9461bc06e1c0e01/BotW-Map.png",
+      "sha256": "b9bd42d64a09bad4e0d8b4ae6607bcb1771f3ae2bf8fe6874f2273fb12033136"
+    }
+  ],
+  "rights": "Game data and map imagery remain Nintendo material. Selected factual marker data and one cropped, tiled basemap are used as navigation commentary in this free unofficial fan guide. This is a limited editorial use assessment, not an open licence or express Nintendo permission; copyright and jurisdiction remain unresolved considerations. The ZeldaMods GPL covers its contributors\u2019 code/icon artwork where applicable, not Nintendo IP. SVG icon contributions by Yoshi.noir are retained with GPL-3.0 text in icons/COPYING.txt. No ZeldaMods application code is copied.",
+  "icons": {
+    "source": "https://github.com/zeldamods/objmap/tree/bd701077313dee064fb261bce2d3408bc504bd6a/public/icons",
+    "credit": "Yoshi.noir / ZeldaMods; underlying symbols Nintendo",
+    "files": [
+      "castle.svg",
+      "shrine-dlc.svg",
+      "shrine.svg",
+      "stable.svg",
+      "tower.svg",
+      "village.svg"
+    ],
+    "changes": "Unmodified SVGs, displayed at reduced size with CSS contrast treatments."
+  }
+}

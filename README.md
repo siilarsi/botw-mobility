@@ -11,10 +11,11 @@ GitHub Pages publishes the repository root from `main`. Edit the files, run `pyt
 - `guide-data.js`: 26 objectives, chapter assignments, acquisition instructions, milestone outcomes, materials and 42 shrines.
 - `walkthroughs.js`: 91 native sections with original instructions, diagrams and optional source references. See [WALKTHROUGHS.md](WALKTHROUGHS.md).
 - `app.js`: progression, reading state, history, shared reader and map context.
-- `terrain.js`: local terrain rendering, camera state, exact anchors and marker selection.
+- `terrain.js`: local tiled-map rendering, camera state, exact anchors, reference density and marker selection.
+- `map-data.js`: all 136 shrines, 15 towers, 15 stables, 12 settlements, Hyrule Castle and source-authored geographic labels.
 - `index.html`, `style.css`: the interface and responsive layout.
-- `assets/`: local fonts, original SVG diagrams, terrain tiles and selected authentic game illustrations. `assets/artwork/sources.json` records per-image provenance and unresolved rights considerations.
-- `credits.html`, `CREDITS.md`: source and asset attribution. Preserve the terrain’s noncommercial license attribution.
+- `assets/`: local fonts, original SVG diagrams, in-game map tiles and symbols, and selected authentic game illustrations. `assets/artwork/sources.json` records per-image provenance and unresolved rights considerations.
+- `credits.html`, `CREDITS.md`: source and asset attribution. Preserve the documented game-image rights assessment and the map-symbol contributors’ licence notices.
 
 ## Navigation and progression
 
@@ -22,7 +23,7 @@ Only the current required chapter expands on a first visit. Chapter and global r
 
 Reading is independent of progression. Opening an objective does not advance it. The reader keeps its title visible and preserves its scroll and disclosures. The bottom Route action restores the exact overview position and chapter/list state. Native browser Back/Forward works between route, reader and map. Hash URLs support direct reader/map entry and offline reloads.
 
-Map labels, markers and cameras use the same context. Context maps show only their relevant locations; route exploration shows all numbered acquisitions. Markers select a location without leaving Map; Read returns to the relevant instructions. Each context remembers its own camera. The renderer never resizes its canvas while hidden and always schedules a redraw when shown; pixel-based regressions protect against a blank terrain layer.
+Map labels, markers and cameras use the same context. Context maps keep relevant guide locations dominant while a smaller reference layer provides orientation. The world view emphasizes the current route goal and major places; other acquisitions, stables and shrines appear as you zoom in. References are collision-culled at exact anchors, never displaced. Unselected route points co-located with a reference yield to its symbol at detailed zoom. Markers select a location without leaving Map; Read returns to the relevant instructions. Each context remembers its own camera. The renderer never resizes its canvas while hidden and always schedules a redraw when shown; pixel-based regressions protect against a blank terrain layer.
 
 Milestones are limited to meaningful outcomes in Vah Medoh, Gale+ and Master Cycle. Their checkboxes share the associated walkthrough headers. The final reward completes its objective and implies its preceding outcomes. Undoing that reward preserves earlier outcomes; undoing an earlier outcome also clears the final reward. Acquisitions remain individually reversible. No per-instruction checklists, filters, settings, nested dialogs or additional permanent navigation bars are used.
 
@@ -44,6 +45,7 @@ node tests/content.cjs
 NODE_PATH="$(npm root --prefix /tmp/botw-playwright)" node tests/playwright.cjs
 NODE_PATH="$(npm root --prefix /tmp/botw-playwright)" node tests/native.cjs
 NODE_PATH="$(npm root --prefix /tmp/botw-playwright)" node tests/artwork.cjs
+NODE_PATH="$(npm root --prefix /tmp/botw-playwright)" node tests/map-reference.cjs
 ```
 
 Set `BASE_URL=https://siilarsi.github.io/botw-mobility/` for production. `ARTIFACT_DIR` chooses the screenshot/report folder; the default `test-results/` is ignored. The browser suites cover 320px and 390px mobile widths and 1440px desktop. Scenarios include new games, completed chapters, previously acquired objectives, optional DLC, deep Divine Beast reading, exact scroll restoration, browser history, reloads, material/stamina bounds, legacy reward/skip migrations, all shrine solutions, all diagrams, map selection/zoom/pinch, rendered terrain pixels, offline use and unavailable storage.
@@ -54,10 +56,18 @@ Everything required is repository-hosted. A service worker caches the complete s
 
 The cache is scoped to this site, versioned by file contents and installed atomically. A coherent cached release remains usable while a full update downloads; reload after activation to read the new release. No install prompt or extra offline UI is introduced. Regenerate `offline-manifest.js` whenever site files or assets change. Progress and reading state remain separate from this cache.
 
-The terrain relief contains real heights and coastline, not Nintendo’s proprietary map texture, roads or every elevated body of water. Optional regeneration: run `python scripts/render-terrain.py /path/to/zelda-botw-world-map.stl` with numpy, scipy and Pillow. No regeneration is needed for routine maintenance.
+The map uses a cropped, locally tiled in-game basemap so roads, rivers, elevated lakes and terrain contours agree with the in-game map. Four detail levels and all map symbols are cached locally; the complete offline site is about 3.3 MB. No regeneration is needed for routine maintenance. `scripts/render-terrain.py` is the historical relief-map generator, not the current basemap pipeline.
 
 ## Artwork maintenance
 
 The restrained Hybrid treatment replaces selected objective numbers with real inventory imagery, adds faint regional screenshots within existing chapter/header geometry, and keeps two shrine images inside walkthrough depth. Unillustrated objectives retain their numbers. No AI artwork or external image requests are used. Acquisition and reading storage schemas are unchanged.
 
 Keep selected assets reduced and local; preserve item silhouettes and names. Record sources, contributor credit, the use-specific rights assessment, retrieval date, image dimensions and SHA-256 in `assets/artwork/sources.json`, and update `credits.html` / `CREDITS.md`. These Nintendo images are not open-licensed; see the documented editorial-use assessment before adding or reusing files. Do not import complete asset collections. Run `python3 scripts/update-offline.py` after edits; all selected images are available offline after caching. Intrinsic image dimensions prevent layout shifts; walkthrough images load lazily when exposed.
+
+## Reference map maintenance
+
+The dataset comes from ZeldaMods’ game-file `MainField/Static` location markers and English location/dungeon messages. All 120 base shrines and 16 DLC shrines use their exterior map-marker coordinates. In addition to the nine villages, settlements include Kara Kara Bazaar, Southern Mine and Abandoned North Mine. The 58 native shrine walkthroughs (42 base plus 16 DLC) are linked; other shrines remain named reference points. Selecting any marker stays in Map. Read opens a selected native shrine, otherwise returns to the current objective when one exists. A shrine reader opened from Map returns to that exact map with its existing Map action or browser Back. No extra permanent controls or filters are added. Reading a DLC shrine introduces no extra checklist; saved progression schemas are unchanged.
+
+`assets/map/sources.json` records upstream URLs, retrieval date, source checksums, icon credit/licence, the projection and alignment checks. Input filenames for regeneration are in `scripts/update-map.py`; download the identified sources into a separate directory, then run `python3 scripts/update-map.py /path/to/source-inputs` with Pillow. Full-size upstream images and unrelated object/collectible collections stay outside the repository. Regenerate the offline manifest and run all checks after updating. Preserve the per-file sources and `assets/map/icons/COPYING.txt`.
+
+Coordinates are east-positive X and north-positive -Z. The original 6000×5000 basemap covers X -6000…6000 / north -5000…5000. Its crop [552,496,5560,4590] matches the pre-existing relief bounds X -4896…5120 / north -4180…4008 exactly, without a guessed offset. All 42 existing shrine anchors agree within one game unit; `tests/content.cjs` guards counts, uniqueness, all Dungeon000…135 IDs and alignment. `tests/map-reference.cjs` verifies edge markers, symbol types, exact on-screen anchors, zoom density, touch drag/pinch, reader/reload/history continuity, offline resources, frame timings and browser errors at 320px, 390px and desktop.

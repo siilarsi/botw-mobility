@@ -5,13 +5,16 @@ const Terrain = (() => {
   const surface=document.querySelector('#terrain-map'),canvas=document.querySelector('#map-canvas'),ctx=canvas.getContext('2d');
   const markers=document.querySelector('#map-markers'),error=document.querySelector('#map-error');
   let visible=false,initialized=false,overviewReady=false,overview,frame=0,width=0,height=0,scale=1,center=[1252,1024],config={points:[]},key=null;
-  const tiles=new Map(),buttons=new Map();
+  const tiles=new Map(),buttons=new Map(),referenceButtons=new Map();
+  const references=MAP_REFERENCES.points.map(p=>({...p,reference:true,label:p.name}));
+  const referenceOrder=[...references].sort((a,b)=>({village:0,landmark:1,tower:2,stable:3,shrine:4}[a.kind]-{village:0,landmark:1,tower:2,stable:3,shrine:4}[b.kind])||a.id.localeCompare(b.id));
+  let visibleReferences=[],lastDrawMs=0;
   const project=xy=>[(xy[0]-MAP.west)/(MAP.east-MAP.west)*MAP.width,(MAP.north-xy[1])/(MAP.north-MAP.south)*MAP.height];
   const screen=p=>[(p[0]-center[0])*scale+width/2,(p[1]-center[1])*scale+height/2];
   const minScale=()=>Math.min(width/MAP.width,height/MAP.height)*.92;
   function camera(){return {center:[...center],scale};}
   function changed(){config.onCamera?.(camera());}
-  function constrain(){scale=Math.max(minScale(),Math.min(3,scale));center[0]=Math.max(0,Math.min(MAP.width,center[0]));center[1]=Math.max(0,Math.min(MAP.height,center[1]));}
+  function constrain(){scale=Math.max(minScale(),Math.min(8,scale));center[0]=Math.max(0,Math.min(MAP.width,center[0]));center[1]=Math.max(0,Math.min(MAP.height,center[1]));}
   function schedule(){if(!visible||frame)return;frame=requestAnimationFrame(()=>{frame=0;if(visible)draw()});}
   function resize(){
     if(!visible)return;
@@ -34,7 +37,7 @@ const Terrain = (() => {
     constrain();changed();schedule();
   }
   function zoom(factor,x=width/2,y=height/2){
-    const old=scale;scale=Math.max(minScale(),Math.min(3,scale*factor));
+    const old=scale;scale=Math.max(minScale(),Math.min(8,scale*factor));
     center[0]+=(x-width/2)*(1/old-1/scale);center[1]+=(y-height/2)*(1/old-1/scale);constrain();changed();schedule();
   }
   function tile(level,x,y){
@@ -44,9 +47,10 @@ const Terrain = (() => {
   }
   function draw(){
     if(!width||!height)return;
-    const dpr=canvas.width/width;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);ctx.fillStyle='#637b76';ctx.fillRect(0,0,width,height);
+    const started=performance.now();
+    const dpr=canvas.width/width;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);ctx.fillStyle='#232d31';ctx.fillRect(0,0,width,height);
     const origin=screen([0,0]);if(overviewReady)ctx.drawImage(overview,...origin,MAP.width*scale,MAP.height*scale);
-    const level=Math.max(0,Math.min(2,Math.ceil(Math.log2(scale*dpr)+2))),ratio=2**(level-2),worldTile=MAP.tileSize/ratio;
+    const level=Math.max(0,Math.min(3,Math.ceil(Math.log2(scale*dpr)+2))),ratio=2**(level-2),worldTile=MAP.tileSize/ratio;
     const startX=Math.max(0,Math.floor((center[0]-width/2/scale)/worldTile)),endX=Math.min(Math.ceil(MAP.width/worldTile)-1,Math.floor((center[0]+width/2/scale)/worldTile));
     const startY=Math.max(0,Math.floor((center[1]-height/2/scale)/worldTile)),endY=Math.min(Math.ceil(MAP.height/worldTile)-1,Math.floor((center[1]+height/2/scale)/worldTile));
     for(let x=startX;x<=endX;x++)for(let y=startY;y<=endY;y++){
@@ -58,39 +62,73 @@ const Terrain = (() => {
       for(let i=1;i<config.points.length;i++){ctx.beginPath();ctx.moveTo(...screen(project(config.points[i-1].xy)));ctx.lineTo(...screen(project(config.points[i].xy)));ctx.stroke()}
       ctx.setLineDash([]);
     }
-    drawPlaces();positionPins();
+    const occupied=positionPins();drawPlaces(occupied);lastDrawMs=performance.now()-started;
   }
-  const places=[['HEBRA',-3100,2900],['ELDIN',2000,2400],['AKKALA',3900,2600],['HYRULE FIELD',-200,100],['GERUDO',-3900,-2100],['FARON',900,-3200],['NECLUDA',3200,-1500],['LANAYRU',2800,500],['Rito Village',-3625,1830],['Kakariko',1830,-1000],['Hateno',3400,-2150],['Zora’s Domain',3300,500],['Gerudo Town',-3840,-2900],['Great Plateau',-1100,-1750],['Satori Mountain',-2350,-350]];
-  function drawPlaces(){
+  function drawPlaces(occupied){
     ctx.textAlign='center';ctx.textBaseline='middle';
-    places.forEach(([text,x,y],i)=>{
-      if((i<8&&scale>minScale()*5)||(i>=8&&scale<minScale()*1.5))return;
-      const p=screen(project([x,y]));if(p[0]<-100||p[0]>width+100||p[1]<0||p[1]>height)return;
-      ctx.font=`${i<8?'500 12':'400 13'}px "Alegreya Sans",sans-serif`;ctx.strokeStyle='#e2d5b5c9';ctx.lineWidth=3.5;ctx.strokeText(text,p[0],p[1]-23);ctx.fillStyle='#394738';ctx.fillText(text,p[0],p[1]-23);
-    });
+    const boxes=occupied.map(p=>[p[0]-16,p[1]-16,p[0]+16,p[1]+16]),names=new Set();
+    const heading=document.querySelector('.map-heading').getBoundingClientRect();boxes.push([heading.left-8,heading.top-8,heading.right+8,heading.bottom+8]);
+    function label(text,xy,major=false,offset=0){
+      if(names.has(text))return;const p=screen(project(xy));p[1]+=offset;
+      ctx.font=`${major?'500 11':'400 12'}px "Alegreya Sans",sans-serif`;
+      const half=ctx.measureText(text).width/2+6,box=[p[0]-half,p[1]-9,p[0]+half,p[1]+9];
+      if(box[0]<4||box[2]>width-4||box[1]<4||box[3]>height-22||boxes.some(b=>box[0]<b[2]&&box[2]>b[0]&&box[1]<b[3]&&box[3]>b[1]))return;
+      ctx.strokeStyle='#263a31d9';ctx.lineWidth=3;ctx.strokeText(text,...p);ctx.fillStyle=major?'#e7dcbaba':'#e7dcbacf';ctx.fillText(text,...p);boxes.push(box);names.add(text);
+    }
+    if(scale>=.28)visibleReferences.filter(p=>p.kind==='village'||p.kind==='landmark').forEach(p=>label(p.name,p.xy,false,29));
+    for(const place of MAP_REFERENCES.labels){
+      const allowed=place.level===1?scale<.4:place.level===2?scale>=.2&&scale<1.6:place.level===4?scale>=.8:scale>=2.4;
+      if(allowed)label(place.level<=2?place.name.toUpperCase():place.name,place.xy,place.level<=2);
+    }
   }
   function positionPins(){
-    const occupied=[],ordered=[...config.points].sort((a,b)=>(a.id===config.selected?-1:b.id===config.selected?1:0));
+    const reserved=references.find(p=>p.id===config.selected),occupied=reserved?[screen(project(reserved.xy))]:[];
+    const dense=config.route||config.points.length>8;
+    const ordered=[...config.points].sort((a,b)=>(a.id===config.selected?-1:b.id===config.selected?1:0)||(Number(!!b.focus)-Number(!!a.focus)));
     for(const point of ordered){
       const button=buttons.get(point.id),anchor=screen(project(point.xy));
       if(anchor[0]<-20||anchor[0]>width+20||anchor[1]<-20||anchor[1]>height+20){button.hidden=true;continue}
+      // The world view prioritizes orientation and the current route goal.
+      if(dense&&scale<.42&&point.id!==config.selected&&!point.focus){button.hidden=true;continue}
+      if(config.route&&scale>=.52&&point.id!==config.selected&&!point.focus&&references.some(p=>Math.hypot(p.xy[0]-point.xy[0],p.xy[1]-point.xy[1])*scale/4<44)){button.hidden=true;continue}
       button.hidden=false;let pos=anchor;
       const clear=p=>occupied.every(q=>Math.hypot(p[0]-q[0],p[1]-q[1])>=42);
+      if(dense&&!clear(pos)&&point.id!==config.selected&&!point.focus){button.hidden=true;continue}
       if(!clear(pos)){
-        search:for(let radius=44;radius<180;radius+=24)for(let k=0;k<16;k++){
+        search:for(let radius=48;radius<180;radius+=24)for(let k=0;k<16;k++){
           const a=-Math.PI/2+k*Math.PI/8,p=[anchor[0]+radius*Math.cos(a),anchor[1]+radius*Math.sin(a)];
           if(p[0]>22&&p[0]<width-22&&p[1]>22&&p[1]<height-22&&clear(p)){pos=p;break search}
         }
         ctx.beginPath();ctx.moveTo(...anchor);ctx.lineTo(...pos);ctx.strokeStyle='#344a3dbb';ctx.lineWidth=1;ctx.stroke();ctx.beginPath();ctx.arc(...anchor,2,0,Math.PI*2);ctx.fillStyle='#344a3d';ctx.fill();
       }
       occupied.push(pos);button.style.left=pos[0]+'px';button.style.top=pos[1]+'px';
-      button.className=`map-pin ${config.route?'':'place-pin'} ${point.id===config.selected?'current':''} ${point.done?'done':''} ${point.skipped?'skipped':''}`;
+      button.className=`map-pin ${config.route?'':'place-pin'} ${point.id===config.selected||point.focus||(!config.route&&config.points.length===1)?'current':''} ${point.done?'done':''} ${point.skipped?'skipped':''}`;
       button.setAttribute('aria-pressed',String(point.id===config.selected));
     }
+    if(reserved)occupied.shift();
+    visibleReferences=[];
+    const heading=document.querySelector('.map-heading').getBoundingClientRect(),controls=document.querySelector('.map-controls').getBoundingClientRect();
+    const forbidden=p=>(p[0]>heading.left-22&&p[0]<heading.right+22&&p[1]>heading.top-22&&p[1]<heading.bottom+22)||(p[0]>controls.left-22&&p[1]>controls.top-22);
+    const candidates=reserved?[reserved,...referenceOrder.filter(p=>p.id!==reserved.id)]:referenceOrder;
+    for(const point of candidates){
+      const button=referenceButtons.get(point.id),anchor=screen(project(point.xy)),selected=point.id===config.selected;
+      const threshold=point.kind==='shrine'?.52:point.kind==='stable'?.28:0;
+      // References stay on their exact anchor. Hide collisions; never imply a new location.
+      const hidden=(!selected&&scale<threshold)||anchor[0]<22||anchor[0]>width-22||anchor[1]<22||anchor[1]>height-22||forbidden(anchor)||occupied.some(p=>Math.hypot(anchor[0]-p[0],anchor[1]-p[1])<44);
+      button.hidden=hidden;if(hidden)continue;
+      occupied.push(anchor);visibleReferences.push(point);button.style.left=anchor[0]+'px';button.style.top=anchor[1]+'px';button.classList.toggle('current',selected);button.setAttribute('aria-pressed',String(selected));
+    }
+    return occupied;
   }
   function init(){
     if(initialized)return;initialized=true;
     overview=new Image();overview.onload=()=>{overviewReady=true;schedule()};overview.onerror=()=>{error.hidden=false};overview.src='assets/map/overview.webp';
+    for(const point of references){
+      const button=document.createElement('button');button.className=`reference-pin type-${point.kind}`;button.dataset.referencePoint=point.id;button.title=point.name;button.setAttribute('aria-label',point.name+(point.dlc?' · DLC':''));button.hidden=true;
+      const icon=point.kind==='landmark'?'castle':point.kind==='shrine'&&point.dlc?'shrine-dlc':point.kind;
+      button.innerHTML=`<img src="assets/map/icons/${icon}.svg" width="40" height="40" alt="" draggable="false">`;
+      button.onclick=()=>{config.selected=point.id;config.onSelect(point);schedule()};markers.append(button);referenceButtons.set(point.id,button);
+    }
     const pointers=new Map();let start=null,dragged=false,lastDistance=0;
     surface.addEventListener('pointerdown',event=>{
       if(event.button!==0)return;
@@ -125,7 +163,7 @@ const Terrain = (() => {
   return {
     show(next){
       init();visible=true;const different=key!==next.key;key=next.key;config=next;resize();
-      markers.replaceChildren();buttons.clear();
+      for(const button of buttons.values())button.remove();buttons.clear();
       for(const point of config.points){
         const button=document.createElement('button');button.className='map-pin';button.dataset.mapPoint=point.id;button.title=point.label;button.setAttribute('aria-label',point.label);button.innerHTML=`<span>${point.mark}</span>`;
         button.onclick=()=>{config.selected=point.id;config.onSelect(point);schedule()};markers.append(button);buttons.set(point.id,button);
@@ -140,6 +178,6 @@ const Terrain = (() => {
     hide(){visible=false;if(frame)cancelAnimationFrame(frame);frame=0;},
     camera, resize,
     // Read-only renderer diagnostics support pixel/coordinate regression tests.
-    inspect:()=>({key,visible,width,height,scale,center:[...center],overviewReady,pending:frame,tilesReady:[...tiles.values()].every(t=>t.ready),anchors:config.points.map(p=>({id:p.id,xy:[...p.xy],screen:screen(project(p.xy))}))})
+    inspect:()=>({key,visible,width,height,scale,center:[...center],overviewReady,pending:frame,tilesReady:[...tiles.values()].every(t=>t.ready),lastDrawMs,visibleReferences:visibleReferences.map(p=>p.id),references:references.map(p=>({id:p.id,xy:[...p.xy],screen:screen(project(p.xy))})),anchors:config.points.map(p=>({id:p.id,xy:[...p.xy],screen:screen(project(p.xy))}))})
   };
 })();

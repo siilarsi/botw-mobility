@@ -14,7 +14,10 @@ const rewardImage=(id,kind)=>REWARDS[id]?`<span class="${kind}" aria-hidden="tru
 const KEY='hyrule-mobility-v1',READING_KEY='hyrule-mobility-reading-v2';
 const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const stepById=id=>DATA.steps.find(s=>s.id===id);
-const shrineById=id=>DATA.shrines.find(s=>s.walkthrough===id);
+const referenceById=id=>MAP_REFERENCES.points.find(p=>p.id===id);
+const mapShrines=MAP_REFERENCES.points.filter(p=>p.kind==='shrine'&&p.walkthrough).map(p=>({...p,name:p.name.replace(/ Shrine$/,'')}));
+const shrineById=id=>DATA.shrines.find(s=>s.walkthrough===id)||mapShrines.find(s=>s.walkthrough===id);
+const nativeShrines=mapShrines.map(p=>p.walkthrough);
 const count=(value,max)=>typeof value==='number'&&Number.isFinite(value)?Math.max(0,Math.min(max,Math.floor(value))):0;
 function emptyProgress(){return {version:2,done:{},skipped:{},shrines:{},materials:{},milestones:{},vessels:0};}
 function readProgress(data){
@@ -52,7 +55,7 @@ try{
     ui.routeScroll=count(stored.routeScroll,100000);
     if(typeof stored.focus==='string'&&stored.focus.length<100)ui.focus=stored.focus;
     if(record(stored.readers))for(const [key,value] of Object.entries(stored.readers)){
-      if(record(value)&&(['stamina:',...DATA.steps.map(s=>'objective:'+s.id),...DATA.shrines.map(s=>'shrine:'+s.walkthrough)].includes(key)))ui.readers[key]={scroll:count(value.scroll,100000),open:Array.isArray(value.open)?value.open.filter(v=>typeof v==='string'&&v.length<100):[]};
+      if(record(value)&&(['stamina:',...DATA.steps.map(s=>'objective:'+s.id),...nativeShrines.map(id=>'shrine:'+id)].includes(key)))ui.readers[key]={scroll:count(value.scroll,100000),open:Array.isArray(value.open)?value.open.filter(v=>typeof v==='string'&&v.length<100):[]};
     }
     if(record(stored.cameras))for(const [key,value] of Object.entries(stored.cameras))if(record(value)&&key.length<150&&Array.isArray(value.center)&&value.center.length===2&&value.center.every(Number.isFinite)&&Number.isFinite(value.scale)&&value.scale>0)ui.cameras[key]=value;
     if(record(stored.nav))ui.nav=stored.nav;
@@ -90,12 +93,15 @@ function navigate(target){
 }
 function returnRoute(){persist();if(nav.index>0)history.go(-nav.index);else{nav={mode:'route',index:0,mobility:2};history.replaceState(nav,'',urlFor(nav));applyNavigation(true);persist();}}
 function returnReader(){
+  const reference=referenceById(nav.selection);
+  if(reference?.walkthrough&&!sameRef(nav.ref,{kind:'shrine',id:reference.walkthrough})){openReader({kind:'shrine',id:reference.walkthrough});return;}
   if(!nav.ref)return;
   if(nav.parent?.mode==='reader'&&sameRef(nav.parent.ref,nav.ref)){persist();history.back();}
   else navigate({mode:'reader',ref:nav.ref});
 }
 function openReader(ref){if(!validRef(ref))return;if(nav.mode==='route')ui.focus=refKey(ref);navigate({mode:'reader',ref});}
 function openMap(walk=null){
+  if(nav.mode==='reader'&&nav.parent?.mode==='map'&&!walk){persist();history.back();return;}
   if(nav.mode!=='reader'){navigate({mode:'map'});return;}
   navigate({mode:'map',ref:nav.ref,mapWalk:walk});
 }
@@ -111,10 +117,11 @@ function applyNavigation(focus=false){
   if(mode==='map')renderMap();else Terrain.hide();
   updateSelection();
   $('#route-button span').textContent=mode==='route'?'Route':'‹ Route';$('#route-button').setAttribute('aria-current',mode==='route'?'page':'false');
-  const read=mode==='map'&&nav.ref;
+  const target=mapReaderTarget(),read=mode==='map'&&target;
   $('#context-button span').textContent=read?'Read':'Map';$('#context-button use').setAttribute('href',read?'#i-guide':'#i-map');
   $('#context-button').setAttribute('aria-current',mode==='map'&&!read?'page':'false');
-  $('#context-button').setAttribute('aria-label',read?'Read '+readerInfo(nav.ref).title:'Map');
+  $('#context-button').setAttribute('aria-label',read?'Read '+readerInfo(target).title:'Map');
+  $('#context-button').disabled=mode==='map'&&!target;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     $('#route-scroll').scrollTop=ui.routeScroll;
     if(mode==='reader')$('#reader-scroll').scrollTop=memo(nav.ref).scroll;
@@ -234,7 +241,7 @@ function renderReader(){
     if(REGIONS[step.phase])header.style.setProperty('--region-art',`url('assets/artwork/${REGIONS[step.phase]}.webp')`);
     if(REWARDS[step.id]){header.insertAdjacentHTML('beforeend',rewardImage(step.id,'reward-art'));header.classList.add('has-reward');}
   }
-  $('#reader-content').innerHTML=nav.ref.kind==='objective'?objectiveContent(stepById(nav.ref.id)):nav.ref.kind==='shrine'?walkthroughContent(nav.ref.id)+`<div class="outcomes">${completeMarkup('shrine:'+nav.ref.id,'Cleared',state.shrines[shrineById(nav.ref.id).name])}</div>`:staminaContent();
+  $('#reader-content').innerHTML=nav.ref.kind==='objective'?objectiveContent(stepById(nav.ref.id)):nav.ref.kind==='shrine'?walkthroughContent(nav.ref.id)+(DATA.shrines.some(s=>s.walkthrough===nav.ref.id)?`<div class="outcomes">${completeMarkup('shrine:'+nav.ref.id,'Cleared',state.shrines[shrineById(nav.ref.id).name])}</div>`:''):staminaContent();
   renderedReader={...nav.ref};
 }
 function refreshProgress(button){
@@ -281,22 +288,26 @@ document.addEventListener('toggle',event=>{
 },true);
 function mapModel(){
   if(nav.mapKey==='shrines')return {title:'Shrines',points:DATA.shrines.map((s,i)=>({id:'shrine:'+s.walkthrough,mark:String(i+1),label:s.name+' Shrine',xy:s.xy,ref:{kind:'shrine',id:s.walkthrough},done:!!state.shrines[s.name]}))};
-  if(nav.mapKey==='route')return {title:'Route map',route:true,points:DATA.steps.map((s,i)=>({id:'objective:'+s.id,mark:String(i+1),label:s.title,xy:s.xy,ref:{kind:'objective',id:s.id},done:!!state.done[s.id],skipped:!!state.skipped[s.id]}))};
+  if(nav.mapKey==='route')return {title:'Route map',route:true,points:DATA.steps.map((s,i)=>({id:'objective:'+s.id,mark:String(i+1),label:s.title,xy:s.xy,ref:{kind:'objective',id:s.id},focus:s.id===nextObjective()?.id,done:!!state.done[s.id],skipped:!!state.skipped[s.id]}))};
   const entry=WALKTHROUGHS[nav.mapWalk];
   if(entry?.locations.length)return {title:entry.title,points:entry.locations.map((p,i)=>({id:nav.mapWalk+':'+i,mark:String.fromCharCode(65+i),label:p.label,xy:p.xy,ref:nav.ref}))};
   if(nav.ref.kind==='objective'){const s=stepById(nav.ref.id);return {title:s.title,points:[{id:'objective:'+s.id,mark:String(DATA.steps.indexOf(s)+1),label:s.loc,xy:s.xy,ref:nav.ref}]};}
   if(nav.ref.kind==='shrine'){const s=shrineById(nav.ref.id);return {title:s.name+' Shrine',points:[{id:'shrine:'+s.walkthrough,mark:'A',label:s.region,xy:s.xy,ref:nav.ref}]};}
   return {title:'Shrines',points:DATA.shrines.map((s,i)=>({id:'shrine:'+s.walkthrough,mark:String(i+1),label:s.name+' Shrine',xy:s.xy,ref:{kind:'shrine',id:s.walkthrough},done:!!state.shrines[s.name]}))};
 }
+function mapReaderTarget(){const reference=referenceById(nav.selection);return nav.mode==='map'&&reference?.walkthrough?{kind:'shrine',id:reference.walkthrough}:nav.ref;}
+function updateMapAction(){
+  const target=mapReaderTarget();$('#context-button span').textContent=target?'Read':'Map';$('#context-button use').setAttribute('href',target?'#i-guide':'#i-map');$('#context-button').setAttribute('aria-label',target?'Read '+readerInfo(target).title:'Map');$('#context-button').disabled=!target;
+}
 function renderMap(){
   const model=mapModel();$('#map-location').textContent=model.title;
-  const selected=model.points.find(p=>p.id===nav.selection)||(!model.route&&model.points.length===1?model.points[0]:null);
+  const selected=referenceById(nav.selection)||model.points.find(p=>p.id===nav.selection)||(!model.route&&model.points.length===1?model.points[0]:null);
   if(selected)nav.selection=selected.id;
-  $('#map-selected').textContent=selected?.label||'';$('#map-selected').hidden=!selected;
-  $('[data-zoom="fit"]').setAttribute('aria-label',model.route?'Show entire route':'Show all locations');
+  $('#map-selected').textContent=selected?.name||selected?.label||'';$('#map-selected').hidden=!selected;
+  $('[data-zoom="fit"]').setAttribute('aria-label',model.route?'Show Hyrule':'Show guide locations');
   Terrain.show({...model,key:nav.mapKey,selected:nav.selection,camera:ui.cameras[nav.mapKey],
     onCamera:camera=>{ui.cameras[nav.mapKey]=camera;soon();},
-    onSelect:point=>{nav.selection=point.id;if(model.route||nav.mapKey==='shrines')nav.ref=point.ref;$('#map-selected').textContent=point.label;$('#map-selected').hidden=false;history.replaceState(nav,'',urlFor(nav));$('#context-button span').textContent='Read';$('#context-button use').setAttribute('href','#i-guide');$('#context-button').setAttribute('aria-label','Read '+readerInfo(nav.ref).title);soon();}
+    onSelect:point=>{nav.selection=point.id;if(!point.reference&&(model.route||nav.mapKey==='shrines'))nav.ref=point.ref;$('#map-selected').textContent=point.name||point.label;$('#map-selected').hidden=false;history.replaceState(nav,'',urlFor(nav));updateMapAction();soon();}
   });
 }
 window.addEventListener('storage',event=>{if(event.key!==KEY)return;try{state=readProgress(JSON.parse(event.newValue||'null'));}catch{return;}capture();renderRoute();if(nav.mode==='reader'){renderReader();$('#reader-scroll').scrollTop=memo(nav.ref).scroll;}if(nav.mode==='map')renderMap();});

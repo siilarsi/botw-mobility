@@ -8,6 +8,21 @@ const root=path.resolve(__dirname,'..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 const model=vm.runInNewContext(read('guide-data.js')+'\n'+read('walkthroughs.js')+'\n({DATA,WALKTHROUGHS})');
 const {DATA,WALKTHROUGHS}=model;
+const references=vm.runInNewContext(read('map-data.js')+';MAP_REFERENCES');
+const refs=references.points;
+assert.equal(refs.filter(p=>p.kind==='shrine'&&!p.dlc).length,120);
+assert.equal(refs.filter(p=>p.kind==='shrine'&&p.dlc).length,16);
+assert.equal(refs.filter(p=>p.kind==='tower').length,15);
+assert.equal(refs.filter(p=>p.kind==='stable').length,15);
+assert.equal(refs.filter(p=>p.kind==='village').length,12);
+assert.equal(new Set(refs.map(p=>p.id)).size,refs.length);
+for(let i=0;i<136;i++)assert.ok(refs.some(p=>p.sourceId==='Dungeon'+String(i).padStart(3,'0')));
+for(const p of refs){assert.ok(p.name&&p.xy.every(Number.isFinite));if(p.walkthrough)assert.ok(WALKTHROUGHS[p.walkthrough]);}
+for(const s of DATA.shrines){const r=refs.find(p=>p.walkthrough===s.walkthrough);assert.ok(r);assert.ok(Math.hypot(r.xy[0]-s.xy[0],r.xy[1]-s.xy[1])<=1.1,'Shrine misaligned: '+s.name);}
+assert.equal(refs.filter(p=>p.walkthrough).length,58);
+const mapMeta=JSON.parse(read('assets/map/metadata.json'));
+assert.deepEqual(mapMeta.sourceCrop,[552,496,5560,4590]);
+assert.deepEqual([mapMeta.west,mapMeta.east,mapMeta.north,mapMeta.south],[-4896,5120,4008,-4180]);
 const linked=['plateau','bandanna','gale','camera','boots','gear','climb2','zora','sand','snow','cycle'];
 for(const id of linked){const s=DATA.steps.find(s=>s.id===id);assert.ok(s.walkthroughs.length>0,`Missing native replacement: ${id}`);assert.ok(s.source?.startsWith('https://'));assert.equal(s.link,undefined)}
 const visited=new Set();
@@ -38,7 +53,8 @@ for(const name of listed){assert.ok(!name.startsWith('/')&&!name.includes('..')&
 for(const name of ['index.html','app.js','terrain.js','style.css','guide-data.js','walkthroughs.js','credits.html','WALKTHROUGHS.md'])assert.ok(listed.has(name));
 function assets(dir){for(const file of fs.readdirSync(path.join(root,dir),{withFileTypes:true})){const n=dir+'/'+file.name;if(file.isDirectory())assets(n);else if(!file.name.startsWith('.'))assert.ok(listed.has(n),`Offline asset missing: ${n}`)}}assets('assets');
 const digest=crypto.createHash('sha256');for(const name of ['sw.js',...offline.OFFLINE_FILES.filter(n=>n!=='./')]){digest.update(name);digest.update(fs.readFileSync(path.join(root,name)))}assert.equal(offline.OFFLINE_VERSION,digest.digest('hex').slice(0,16),'Regenerate offline-manifest.js');
-assert.ok(bytes<3_000_000,`Offline payload unexpectedly large: ${bytes}`);
+// Four tiled detail levels now include the authentic road/waterway basemap.
+assert.ok(bytes<3_600_000,`Offline payload unexpectedly large: ${bytes}`);
 assert.ok(!/https?:\/\//.test(read('index.html').replace('http://www.w3.org/2000/svg','')));
 assert.ok(!/url\(['"]?https?:/.test(read('style.css')));
 console.log(`PASS content: ${linked.length} replacements, ${visited.size} reachable sections, 42 shrine solutions, 16 DLC shrines, ${listed.size} offline resources (${bytes} bytes)`);
