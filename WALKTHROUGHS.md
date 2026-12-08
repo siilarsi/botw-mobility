@@ -1,6 +1,6 @@
 # Native walkthrough audit
 
-Verified against the linked reference pages on **6 December 2026**. All prose and SVG diagrams are original. No screenshots, guide text, Nintendo map texture or third-party diagrams are copied into the repository. Sources are attribution and optional reading; no objective requires opening one.
+Verified against the linked reference pages on **6 December 2026**. All prose and SVG diagrams are original. No guide text, Nintendo map texture or third-party diagrams are copied into the repository. Two selected shrine screenshots were subsequently added on 8 December 2026; their editorial use and provenance are documented in CREDITS.md and assets/artwork/sources.json. Sources are attribution and optional reading; no objective requires opening one.
 
 ## Coverage
 

@@ -18,3 +18,18 @@ body[data-mode]{height:100dvh;overflow:hidden}.workspace{position:fixed;inset:0 
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 .walk-section{position:relative}.has-checkpoint>.native-walkthrough>summary{padding-right:46px;min-height:52px}.checkpoint{position:absolute;top:3px;right:-5px;width:44px;height:44px;display:grid;place-items:center}.checkpoint.checked .check-box{background:var(--green);border-color:var(--green);color:var(--paper-light)}.related-objective{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.88rem;text-decoration:underline;text-underline-offset:4px;margin:0 0 15px}.related-objective svg{width:18px;height:18px}
+
+/* Hybrid field-guide artwork: existing geometry, locally hosted game imagery. */
+.item-art{position:relative;display:block;flex:none;width:24px;min-width:24px;height:24px;align-self:flex-start;margin-top:3px;pointer-events:none}
+.item-art img{position:absolute;width:37px;height:37px;max-width:none;object-fit:contain;inset:-6px auto auto -6px}
+.is-skipped .item-art{opacity:.5}
+.chapter>summary,.reader-header{position:relative;isolation:isolate;overflow:hidden}
+.chapter>summary::before,.reader-header::before{content:'';position:absolute;z-index:-1;pointer-events:none;background-image:var(--region-art);background-repeat:no-repeat;background-size:cover;background-position:center;filter:saturate(.65);mask-image:linear-gradient(90deg,transparent,#000)}
+.chapter>summary::before{right:0;top:0;width:145px;height:100%;opacity:.22}
+.reader-header::before{inset:0 0 0 25%;opacity:.14}
+.reward-art{position:absolute;right:15px;top:10px;width:72px;height:72px;pointer-events:none;z-index:-1}
+.reward-art img{display:block;width:100%;height:100%;object-fit:contain}
+.has-reward #reader-title,.has-reward #reader-context{max-width:calc(100% - 65px)}
+.walk-scene{margin:18px 0}.walk-scene img{display:block;width:100%;height:auto;border:1px solid var(--line)}.walk-scene figcaption{font-size:.77rem;line-height:1.4;margin-top:7px;color:var(--muted)}
+@media(min-width:900px){.reader-header::before{opacity:.2}.walk-scene figcaption{color:#c1cbb4}.reward-art{right:20px;top:13px;width:80px;height:80px}.has-reward #reader-title,.has-reward #reader-context{max-width:calc(100% - 78px)}}
+@media(max-width:359px){.reward-art{width:63px;height:63px;right:12px;top:10px}.has-reward #reader-title,.has-reward #reader-context{max-width:calc(100% - 57px)}}

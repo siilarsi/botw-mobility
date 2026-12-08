@@ -23,7 +23,7 @@ The model's first horizontal axis runs south; its second runs east. The creator'
 - Alegreya and Alegreya Sans by Juan Pablo del Peral / Huerta Tipográfica, from Google Fonts.
 - SIL Open Font License 1.1; full notices in `assets/fonts/alegreya-OFL.txt` and `assets/fonts/alegreyasans-OFL.txt`.
 - Converted from TTF to WOFF2 for local hosting. No third-party font requests occur at runtime.
-- Interface icons are original SVG line drawings. No Nintendo UI or item icons were copied.
+- Interface action icons are original SVG line drawings. Selected Nintendo inventory illustrations were added separately on 8 December 2026; see Game imagery below.
 
 ## Content verification
 
@@ -42,4 +42,17 @@ Original supplied guide content was edited into shorter acquisition instructions
 
 ## Native walkthroughs and diagrams
 
-Original text and schematic SVG diagrams were added on 6 December 2026. [WALKTHROUGHS.md](WALKTHROUGHS.md) records the replacement audit, source references, scope and orientation decisions. The guide stores all required instructions and all 42 checklist shrine solutions locally. Sources remain optional attribution. No third-party guide images or screenshots are hotlinked or redistributed.
+Original text and schematic SVG diagrams were added on 6 December 2026. [WALKTHROUGHS.md](WALKTHROUGHS.md) records the replacement audit, source references, scope and orientation decisions. The guide stores all required instructions and all 42 checklist shrine solutions locally. Sources remain optional attribution. No images are hotlinked. Two selected game screenshots from Zelda Wiki were added on 8 December 2026 as documented below; other guides’ original screenshots are not included.
+
+
+## Game imagery · 8 December 2026
+
+The Hybrid visual treatment uses **24 selected, reduced images**: 15 BOTW inventory/ability illustrations, seven regional screenshots and two shrine screenshots. All are local WebP derivatives; their combined image payload is 172,486 bytes. No AI-generated images, full-resolution source archive, entire inventory collection, guide layout, watermarked captures or third-party guide prose is included. Item names remain visible and objectives without a suitable image remain unillustrated. Two armor-set upgrade objectives reuse the relevant set piece rather than adding a gallery.
+
+**Copyright and reuse basis:** Nintendo retains copyright. These are limited editorial illustrations of the specific game items, regions and shrine spaces discussed in this free, unofficial, ad-free guide. Fair use is asserted where applicable; this is a use assessment, not an open licence, express permission, or a guarantee of legality in every jurisdiction. Nintendo’s [sharing guidelines](https://www.nintendo.co.jp/networkservice_guideline/en/index.html) do not expressly license extracted icons or this repository. [Zelda Wiki’s copyright policy](https://zeldawiki.wiki/wiki/Zelda_Wiki:Copyrights) describes its own use and preserves creators’ rights; its text licence is not an image licence. Availability, attribution and noncommercial status alone do not establish permission. Copyright applicability and redistribution remain unresolved considerations.
+
+Sources were researched on Zelda Wiki, Zelda Dungeon and Zelda Universe. Every included file has a source file page, direct source URL, original contribution credits, source description, retrieval date, uploader/timestamp, local derivative dimensions, checksum and specific editorial purpose in [assets/artwork/sources.json](assets/artwork/sources.json). Human-readable per-image credits are in [credits.html](credits.html). Revali’s Gale and Gale+ source descriptions credit Zelda Dungeon; the icon and armor file descriptions retain the relevant Nintendo / MelonSpeedruns / Random Talking Bush / SciresM / Spriters Resource credits. Landscape and shrine capture contributors are individually credited. Downsampling and WebP encoding are the only baked image changes; regional masks are applied in CSS. No watermarks were removed.
+
+[Zelda Universe’s reuse policy](https://zeldauniverse.net/privacy/) requests permission for its own content, so its original screenshots were not selected. A Hebra screenshot traced to a third-party video was also excluded. No new character portrait was necessary for identification in this pass. The Tahno O’ah photo shows the revealed shrine inside the cave, not the concealed rubble entrance; the existing written entrance directions remain essential. Ree Dahee’s photo establishes the tilting-platform puzzle space, rather than pretending to show its final barrel solution.
+
+**Maintenance:** retain attribution and the per-file record when replacing or removing assets. Do not copy this rights assessment onto unrelated uses or export these images as a reusable asset pack. Review any copyright concern raised through the repository issue tracker; remove or replace the affected image and regenerate the offline manifest so cached copies are retired on update. The guide remains usable without the images.

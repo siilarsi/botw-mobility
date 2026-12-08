@@ -2,6 +2,15 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=name=>`<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
+// Selected, authentic editorial illustrations. Provenance lives in assets/artwork/sources.json.
+const REWARDS={plateau:'paraglider',bandanna:'bandanna',bridle:'ancient-bridle',gale:'gale',boots:'climbing-boots',gear:'climbing-gear',climb2:'climbing-gear',zora:'zora-armor',helm:'zora-helm',greaves:'zora-greaves',zora2:'zora-armor',ravio:'ravio',saddle:'ancient-saddle',sand:'sand-boots',snow:'snow-boots',travel:'medallion',galeplus:'galeplus'};
+const REGIONS={1:'plateau',2:'peaks',3:'rito',4:'hateno',5:'lanayru',6:'faron',7:'gerudo'};
+const SCENES={
+  'ree-dahee':{file:'ree-dahee',width:720,height:405,caption:'From the entrance: floor switches tilt the platforms to roll the glowing balls into their sockets.',alt:'Ree Dahee’s first tilting platform and glowing ball, viewed from the entrance.'},
+  'tahno-o-ah':{file:'tahno',width:720,height:405,caption:'After blasting the rubble, the shrine stands inside the cave. The Climbing Boots chest is inside the shrine.',alt:'Tahno O’ah Shrine surrounded by the rock walls of its cave.'}
+};
+const regionStyle=phase=>REGIONS[phase]?` style="--region-art:url('assets/artwork/${REGIONS[phase]}.webp')"`:'';
+const rewardImage=(id,kind)=>REWARDS[id]?`<span class="${kind}" aria-hidden="true"><img src="assets/artwork/${REWARDS[id]}.webp" width="72" height="72" alt="" decoding="async" ${kind==='item-art'?'loading="lazy"':''}></span>`:'';
 const KEY='hyrule-mobility-v1',READING_KEY='hyrule-mobility-reading-v2';
 const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const stepById=id=>DATA.steps.find(s=>s.id===id);
@@ -137,11 +146,11 @@ function renderRoute(){
   $('#objective-list').innerHTML=Object.entries(DATA.phases).map(([phase,title])=>{
     const steps=DATA.steps.filter(s=>s.phase===Number(phase)),status=chapterStatus(phase);
     return `<details class="chapter ${next?.phase===Number(phase)?'current-chapter':''}" data-chapter="${phase}" ${ui.chapters.includes(phase)?'open':''}>
-      <summary><span class="chapter-arrow">${icon('chevron')}</span><h2>${esc(title)}</h2><span class="chapter-count" aria-label="${status.done} of ${status.total} ${status.optional?'optional objectives resolved':'route objectives acquired'}">${status.optional?'Optional · ':''}${status.done}/${status.total}</span></summary>
+      <summary${regionStyle(phase)}><span class="chapter-arrow">${icon('chevron')}</span><h2>${esc(title)}</h2><span class="chapter-count" aria-label="${status.done} of ${status.total} ${status.optional?'optional objectives resolved':'route objectives acquired'}">${status.optional?'Optional · ':''}${status.done}/${status.total}</span></summary>
       <div class="chapter-content">${steps.map(step=>{
         const done=!!state.done[step.id],skipped=!!state.skipped[step.id],milestones=step.milestones||[],partial=milestones.filter(m=>state.milestones[m.id]).length;
         return `<button class="objective ${next?.id===step.id?'is-next':''} ${done?'is-done':''} ${skipped?'is-skipped':''}" data-open="objective:${step.id}" id="objective-${step.id}">
-          <span class="order">${String(DATA.steps.indexOf(step)+1).padStart(2,'0')}</span><span class="identity"><span class="title-line"><span class="objective-title">${esc(step.title)}</span>${step.optional?`<span class="optional">${step.dlc?'DLC':'Optional'}</span>`:''}</span><span class="location">${esc(step.loc)}</span>${!done&&!skipped?`<span class="benefit">${partial?`${partial}/${milestones.length} · `:''}${esc(step.benefit)}</span>`:''}</span><span class="row-status">${done?icon('check'):skipped?'—':icon('chevron')}</span></button>`;
+          ${rewardImage(step.id,'item-art')||`<span class="order">${String(DATA.steps.indexOf(step)+1).padStart(2,'0')}</span>`}<span class="identity"><span class="title-line"><span class="objective-title">${esc(step.title)}</span>${step.optional?`<span class="optional">${step.dlc?'DLC':'Optional'}</span>`:''}</span><span class="location">${esc(step.loc)}</span>${!done&&!skipped?`<span class="benefit">${partial?`${partial}/${milestones.length} · `:''}${esc(step.benefit)}</span>`:''}</span><span class="row-status">${done?icon('check'):skipped?'—':icon('chevron')}</span></button>`;
       }).join('')}${chapterShrines(phase)}</div></details>`;
   }).join('');
   $('#route-scroll').scrollTop=saved;updateStatus();updateSelection();
@@ -187,7 +196,9 @@ function needsMapLink(entry){
 }
 function walkthroughContent(id){
   const entry=WALKTHROUGHS[id];if(!entry)return '';
+  const scene=SCENES[id];
   return `${entry.intro?`<p class="walk-intro">${esc(entry.intro)}</p>`:''}${entry.steps.length?`<ol class="walk-steps">${entry.steps.map(text=>`<li>${esc(text)}</li>`).join('')}</ol>`:''}
+    ${scene?`<figure class="walk-scene"><img src="assets/artwork/${scene.file}.webp" width="${scene.width}" height="${scene.height}" alt="${esc(scene.alt)}" loading="lazy" decoding="async"><figcaption>${esc(scene.caption)}</figcaption></figure>`:''}
     ${entry.diagram?`<figure class="walk-diagram"><img src="assets/diagrams/${entry.diagram}.svg" width="560" height="380" alt="${esc(DIAGRAMS[entry.diagram])}" loading="lazy"><figcaption>${esc(DIAGRAMS[entry.diagram])}</figcaption></figure>`:''}
     ${needsMapLink(entry)?`<button class="walk-map" data-walk-map="${id}">${icon('pin')}Map</button>`:''}
     ${entry.children.map(walkthroughMarkup).join('')}
@@ -217,6 +228,12 @@ function staminaContent(){
 function renderReader(){
   if(!validRef(nav.ref))return;const info=readerInfo(nav.ref);
   $('#reader-title').textContent=info.title;$('#reader-context').textContent=info.context;$('#reader-location').textContent=info.location;$('#reader-location').hidden=!info.location;
+  const header=$('.reader-header'),step=nav.ref.kind==='objective'?stepById(nav.ref.id):null;
+  header.querySelector('.reward-art')?.remove();header.classList.remove('has-reward');header.style.removeProperty('--region-art');
+  if(step){
+    if(REGIONS[step.phase])header.style.setProperty('--region-art',`url('assets/artwork/${REGIONS[step.phase]}.webp')`);
+    if(REWARDS[step.id]){header.insertAdjacentHTML('beforeend',rewardImage(step.id,'reward-art'));header.classList.add('has-reward');}
+  }
   $('#reader-content').innerHTML=nav.ref.kind==='objective'?objectiveContent(stepById(nav.ref.id)):nav.ref.kind==='shrine'?walkthroughContent(nav.ref.id)+`<div class="outcomes">${completeMarkup('shrine:'+nav.ref.id,'Cleared',state.shrines[shrineById(nav.ref.id).name])}</div>`:staminaContent();
   renderedReader={...nav.ref};
 }

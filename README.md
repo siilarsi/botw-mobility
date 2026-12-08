@@ -13,7 +13,7 @@ GitHub Pages publishes the repository root from `main`. Edit the files, run `pyt
 - `app.js`: progression, reading state, history, shared reader and map context.
 - `terrain.js`: local terrain rendering, camera state, exact anchors and marker selection.
 - `index.html`, `style.css`: the interface and responsive layout.
-- `assets/`: local fonts, original SVG diagrams and terrain tiles.
+- `assets/`: local fonts, original SVG diagrams, terrain tiles and selected authentic game illustrations. `assets/artwork/sources.json` records per-image provenance and unresolved rights considerations.
 - `credits.html`, `CREDITS.md`: source and asset attribution. Preserve the terrain’s noncommercial license attribution.
 
 ## Navigation and progression
@@ -43,9 +43,10 @@ npm install --prefix /tmp/botw-playwright playwright
 node tests/content.cjs
 NODE_PATH="$(npm root --prefix /tmp/botw-playwright)" node tests/playwright.cjs
 NODE_PATH="$(npm root --prefix /tmp/botw-playwright)" node tests/native.cjs
+NODE_PATH="$(npm root --prefix /tmp/botw-playwright)" node tests/artwork.cjs
 ```
 
-Set `BASE_URL=https://siilarsi.github.io/botw-mobility/` for production. `ARTIFACT_DIR` chooses the screenshot/report folder; the default `test-results/` is ignored. Both suites cover 320px and 390px mobile widths and 1440px desktop. Scenarios include new games, completed chapters, previously acquired objectives, optional DLC, deep Divine Beast reading, exact scroll restoration, browser history, reloads, material/stamina bounds, legacy reward/skip migrations, all shrine solutions, all diagrams, map selection/zoom/pinch, rendered terrain pixels, offline use and unavailable storage.
+Set `BASE_URL=https://siilarsi.github.io/botw-mobility/` for production. `ARTIFACT_DIR` chooses the screenshot/report folder; the default `test-results/` is ignored. The browser suites cover 320px and 390px mobile widths and 1440px desktop. Scenarios include new games, completed chapters, previously acquired objectives, optional DLC, deep Divine Beast reading, exact scroll restoration, browser history, reloads, material/stamina bounds, legacy reward/skip migrations, all shrine solutions, all diagrams, map selection/zoom/pinch, rendered terrain pixels, offline use and unavailable storage.
 
 ## Offline use
 
@@ -54,3 +55,9 @@ Everything required is repository-hosted. A service worker caches the complete s
 The cache is scoped to this site, versioned by file contents and installed atomically. A coherent cached release remains usable while a full update downloads; reload after activation to read the new release. No install prompt or extra offline UI is introduced. Regenerate `offline-manifest.js` whenever site files or assets change. Progress and reading state remain separate from this cache.
 
 The terrain relief contains real heights and coastline, not Nintendo’s proprietary map texture, roads or every elevated body of water. Optional regeneration: run `python scripts/render-terrain.py /path/to/zelda-botw-world-map.stl` with numpy, scipy and Pillow. No regeneration is needed for routine maintenance.
+
+## Artwork maintenance
+
+The restrained Hybrid treatment replaces selected objective numbers with real inventory imagery, adds faint regional screenshots within existing chapter/header geometry, and keeps two shrine images inside walkthrough depth. Unillustrated objectives retain their numbers. No AI artwork or external image requests are used. Acquisition and reading storage schemas are unchanged.
+
+Keep selected assets reduced and local; preserve item silhouettes and names. Record sources, contributor credit, the use-specific rights assessment, retrieval date, image dimensions and SHA-256 in `assets/artwork/sources.json`, and update `credits.html` / `CREDITS.md`. These Nintendo images are not open-licensed; see the documented editorial-use assessment before adding or reusing files. Do not import complete asset collections. Run `python3 scripts/update-offline.py` after edits; all selected images are available offline after caching. Intrinsic image dimensions prevent layout shifts; walkthrough images load lazily when exposed.
