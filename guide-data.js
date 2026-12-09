@@ -12,7 +12,7 @@ const DATA = {
       "benefit": "Leave the Great Plateau.",
       "tasks": [
         "Activate the Great Plateau Tower. Clear Oman Au, Ja Baij, Owa Daim and Keh Namut to obtain all four runes and Spirit Orbs.",
-        "Before leaving, get the Warm Doublet from the Old Man on Mount Hylia. Cook Spicy Peppers for cold protection on the way.",
+        "Before the snowy shrines, cook Spicy Peppers for cold protection. Speak to the Old Man on Mount Hylia for the Warm Doublet.",
         "At the Temple of Time, trade four orbs at the Goddess Statue for a Stamina Vessel. Meet the Old Man on the roof for the paraglider."
       ],
       "tip": "Use Cryonis to cross cold water. Put future shrine orbs into stamina.",
@@ -172,7 +172,7 @@ const DATA = {
       ],
       "benefit": "Unlock two-star set bonuses.",
       "tasks": [
-        "Follow the western road to Tabantha Bridge Stable. Speak to Toren for 500 rupees toward the fountain.",
+        "Follow the western road to Tabantha Bridge Stable. Accept [[reference:fairy-gift|A Gift for the Great Fairy]] from Toren for 500 rupees toward the fountain.",
         "Cross Tabantha Great Bridge and climb Tabantha Tower. Glide southeast to Kaysa’s giant flower on Piper Ridge.",
         "Pay 500 rupees if this is your second fairy. Either awakened fairy can now upgrade armor to ★★."
       ],
@@ -221,7 +221,7 @@ const DATA = {
       "benefit": "Launch high above cliffs. Glide farther.",
       "tasks": [
         "Speak to Kaneli at the top of Rito Village, then Saki next door. Head north to Teba at the Flight Range; activate Sha Warvo Shrine nearby.",
-        "In the updraft, shoot five targets within three minutes. Reopen the glider between shots. Teba provides a bow and arrows if needed.",
+        "Use the updraft to shoot five targets within three minutes. Keep opening the paraglider between shots. Bring ordinary arrows and a bow for this test.",
         "Take Teba’s Falcon Bow and 20 Bomb Arrows. Fly with him and destroy Medoh’s four cannons, staying outside the barrier.",
         "Inside Medoh, obtain the map, then use wing tilt, Magnesis, wind and bombs to activate five terminals.",
         "At the main control unit, defeat Windblight Ganon. Shoot its eye from the updrafts and attack when it falls. Activate the control unit to receive Revali’s Gale."
@@ -230,7 +230,8 @@ const DATA = {
       "cost": "",
       "dlc": false,
       "requires": [
-        "Level 2 cold resistance"
+        "[[reference:recipe-cold|Level 2 cold protection]]",
+        "Bow and arrows for the target test"
       ],
       "optional": false,
       "clears": [],
@@ -298,9 +299,9 @@ const DATA = {
       ],
       "benefit": "A second piece for faster climbing.",
       "tasks": [
-        "From Hateno, travel northeast to the eastern foothills of Mount Lanayru. Bring cold protection for higher ground.",
-        "Look for cracked rocks behind three cedar trees on the eastern slopes. Break them with a Remote Bomb to enter Tahno O’ah.",
-        "Open the blessing chest for the boots and collect the Spirit Orb."
+        "From Hateno, climb toward Madorna Mountain with cold protection. Clavia behind the dye shop gives the optional Secret of the Cedars clue.",
+        "Stand east of the three summit cedars so they overlap when you look west, then turn around and continue east toward Afromsia Coast. Bomb the cracked rubble in the mountainside at Tahno O’ah.",
+        "Enter the blessing shrine. Open its chest for the Climbing Boots and take the Spirit Orb."
       ],
       "tip": "The Secret of the Cedars quest from Clavia in Hateno is optional. You can enter the shrine directly.",
       "cost": "",
@@ -361,7 +362,7 @@ const DATA = {
       "tasks": [
         "Collect regular Keese Wings at night or in caves; gather Rushrooms on cliffs.",
         "Hunt Electric Keese around Gerudo at night. Catch Hightail Lizards by crouching through grass and lifting rocks.",
-        "At either fairy, upgrade each piece to ★, then ★★. Wear all three for Climbing Jump Stamina Up."
+        "At either fairy, [[walkthrough:climbing-upgrades|upgrade each piece to ★, then ★★]]. Wear all three for Climbing Jump Stamina Up."
       ],
       "tip": "Higher upgrades add defense, not mobility. Rain still causes slipping.",
       "cost": "",
@@ -396,7 +397,7 @@ const DATA = {
       "tasks": [
         "Buy the Stealth Mask (500), Chest Guard (700) and Tights (600) from the armor shop.",
         "Catch Sunset Fireflies at night by crouching. Gather Blue Nightshade around Kakariko.",
-        "Upgrade every piece to two stars at either fairy. Wear all three between 21:00 and 04:00 for Night Speed Up."
+        "[[walkthrough:stealth-upgrades|Upgrade every piece to two stars]] at either fairy. Wear all three between 21:00 and 04:00 for Night Speed Up."
       ],
       "tip": "Defer the purchase if rupees are tight. The set also makes collecting insects, lizards and horses easier.",
       "cost": "1,800 rupees",
@@ -410,7 +411,9 @@ const DATA = {
       ],
       "optional": true,
       "clears": [],
-      "walkthroughs": []
+      "walkthroughs": [
+        "stealth-upgrades"
+      ]
     },
     {
       "id": "zora",
@@ -503,7 +506,7 @@ const DATA = {
       "benefit": "Spend less stamina on swim dashes.",
       "tasks": [
         "Gather Lizalfos parts along the approach to Zora’s Domain. Catch Hyrule Bass in ponds and rivers.",
-        "Upgrade all three pieces to ★, then ★★. Equip the full set for Swim Dash Stamina Up."
+        "[[walkthrough:zora-upgrades|Upgrade all three pieces to ★, then ★★]]. Equip the full set for Swim Dash Stamina Up."
       ],
       "tip": "The chest piece alone is enough for waterfalls. Defer these upgrades if you rarely swim.",
       "cost": "",
@@ -519,7 +522,9 @@ const DATA = {
       ],
       "optional": true,
       "clears": [],
-      "walkthroughs": []
+      "walkthroughs": [
+        "zora-upgrades"
+      ]
     },
     {
       "id": "ravio",
@@ -606,10 +611,10 @@ const DATA = {
       "tasks": [
         "Wear the full Gerudo outfit and speak to Bozai jogging outside town. Accept The Eighth Heroine and borrow his Snow Boots.",
         "Travel into Gerudo Highlands, northwest of Gerudo Summit and north of Risoka Snowfield. Find the giant Eighth Heroine statue in the canyon; photograph its upper body until recognized.",
-        "Before leaving, also photograph the giant sword on the southern slope of Gerudo Summit. This saves a second trip.",
+        "Before leaving, also photograph the [[location:objective:sand~sword|giant sword on the southern slope of Gerudo Summit]]. This saves a second trip.",
         "Return to Bozai in the Gerudo outfit and show the statue photo. Trade the borrowed Snow Boots for Sand Boots."
       ],
-      "tip": "The loaned Snow Boots replace your warm trousers. Use the Warm Doublet with a cold-resistance meal, or add a Snowquill Headdress.",
+      "tip": "The loaned Snow Boots provide no warmth. Use a level 2 cold-protection meal, or combine a level 1 meal with the Warm Doublet. Keep another meal for the return.",
       "cost": "",
       "dlc": false,
       "requires": [
@@ -747,7 +752,7 @@ const DATA = {
       "dlc": true,
       "requires": [
         "Expansion Pass",
-        "Revali’s Gale+"
+        "[[objective:galeplus|Revali’s Gale+]]"
       ],
       "optional": true,
       "clears": [],

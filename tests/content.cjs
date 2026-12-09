@@ -50,11 +50,32 @@ assert.deepEqual(Array.from(WALKTHROUGHS['highland-photos'].locations[2].xy),[-3
 const offline=vm.runInNewContext(read('offline-manifest.js')+'\n({OFFLINE_VERSION,OFFLINE_FILES})');
 const listed=new Set(offline.OFFLINE_FILES);let bytes=0;
 for(const name of listed){assert.ok(!name.startsWith('/')&&!name.includes('..')&&!name.includes('://'));if(name==='./')continue;bytes+=fs.statSync(path.join(root,name)).size;}
-for(const name of ['index.html','app.js','terrain.js','style.css','guide-data.js','walkthroughs.js','credits.html','WALKTHROUGHS.md'])assert.ok(listed.has(name));
+for(const name of ['index.html','app.js','terrain.js','style.css','guide-data.js','walkthroughs.js','reference-data.js','route-data.js','credits.html','WALKTHROUGHS.md'])assert.ok(listed.has(name));
 function assets(dir){for(const file of fs.readdirSync(path.join(root,dir),{withFileTypes:true})){const n=dir+'/'+file.name;if(file.isDirectory())assets(n);else if(!file.name.startsWith('.'))assert.ok(listed.has(n),`Offline asset missing: ${n}`)}}assets('assets');
 const digest=crypto.createHash('sha256');for(const name of ['sw.js',...offline.OFFLINE_FILES.filter(n=>n!=='./')]){digest.update(name);digest.update(fs.readFileSync(path.join(root,name)))}assert.equal(offline.OFFLINE_VERSION,digest.digest('hex').slice(0,16),'Regenerate offline-manifest.js');
 // Four tiled detail levels now include the authentic road/waterway basemap.
-assert.ok(bytes<3_600_000,`Offline payload unexpectedly large: ${bytes}`);
+assert.ok(bytes<3_800_000,`Offline payload unexpectedly large: ${bytes}`);
 assert.ok(!/https?:\/\//.test(read('index.html').replace('http://www.w3.org/2000/svg','')));
 assert.ok(!/url\(['"]?https?:/.test(read('style.css')));
 console.log(`PASS content: ${linked.length} replacements, ${visited.size} reachable sections, 42 shrine solutions, 16 DLC shrines, ${listed.size} offline resources (${bytes} bytes)`);
+
+// Shared references and route geometry are committed data, never runtime services.
+const support=vm.runInNewContext(read('reference-data.js')+';REFERENCE_DATA');
+const routeData=vm.runInNewContext(read('route-data.js')+';ROUTE_DATA');
+assert.equal(Object.keys(support.entries).length,51);assert.equal(support.categories.length,5);
+function route(key,chain=[]){const e=routeData.routes[key];assert.ok(e,'Missing route: '+key);assert.ok(!chain.includes(key),'Route alias cycle');return e.alias?route(e.alias,[...chain,key]):e;}
+for(const step of DATA.steps)assert.ok(route('objective:'+step.id).stops.length>0);
+for(const [key,value] of Object.entries(routeData.routes)){
+ const e=route(key);assert.equal(new Set(e.stops.map(p=>p.id)).size,e.stops.length,'Duplicate stop: '+key);
+ for(const p of e.stops){assert.ok(p.label&&p.instruction);assert.equal(p.xy.length,2);assert.ok(p.xy.every(Number.isFinite));if(p.readerRef)assert.ok(p.readerRef.kind==='reference'?support.entries[p.readerRef.id]:WALKTHROUGHS[p.readerRef.id]);}
+ for(const s of e.segments){const a=e.stops.find(p=>p.id===s.from),b=e.stops.find(p=>p.id===s.to),points=routeData.paths[s.pathId];assert.ok(a&&b&&points?.length>=2);assert.deepEqual(points[0],a.xy);assert.deepEqual(points.at(-1),b.xy);assert.ok(['road','approach','climb','glide','warp'].includes(s.mode));if(['approach','climb'].includes(s.mode))assert.equal(s.approximate,true);}
+}
+const validRef=ref=>ref.kind==='reference'?!!support.entries[ref.id]:ref.kind==='objective'?DATA.steps.some(s=>s.id===ref.id):['shrine','walkthrough'].includes(ref.kind)?!!WALKTHROUGHS[ref.id]:false;
+const seenRefs=new Set();function visitRef(ref){assert.ok(validRef(ref),'Invalid reference '+JSON.stringify(ref));if(ref.kind!=='reference'||seenRefs.has(ref.id))return;seenRefs.add(ref.id);const e=support.entries[ref.id];assert.ok(e.intro&&e.sources.length);for(const source of e.sources)assert.equal(new URL(source).protocol,'https:');for(const related of e.related||[])visitRef(related);for(const m of JSON.stringify(e).matchAll(/\[\[(reference|walkthrough|shrine|objective):([^|\]]+)\|/g))visitRef({kind:m[1],id:m[2]});}
+for(const c of support.categories)for(const e of c.entries)visitRef(e.ref);
+for(const t of support.terms)visitRef(t.ref);
+assert.equal(seenRefs.size,51,'Unreachable supporting reference');
+for(const p of Object.values(support.entries).flatMap(e=>e.locations||[])){assert.ok(p.xy.every(Number.isFinite));if(p.sourceActor)assert.ok(p.sourceActor.length>5);}
+const road=route('objective:zora').segments.find(s=>s.mode==='road'&&routeData.paths[s.pathId].length>30);assert.ok(road,'Zora road geometry lost');
+const audit=JSON.parse(read('assets/data/content-audit.json'));assert.equal(audit.walkthroughs.length,93);assert.equal(audit.references.length,51);
+console.log(`PASS shared content: 51 reachable references, ${Object.keys(routeData.routes).length} routes/aliases, validated paths and research audit`);

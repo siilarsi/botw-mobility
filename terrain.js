@@ -26,7 +26,7 @@ const Terrain = (() => {
     constrain();schedule();
   }
   function fit(){
-    if(config.route){center=[MAP.width/2,MAP.height/2];scale=minScale();}
+    if(config.route||!config.points.length){center=[MAP.width/2,MAP.height/2];scale=minScale();}
     else{
       const points=config.points.map(p=>project(p.xy)),xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
       const top=document.querySelector('.map-heading').getBoundingClientRect().bottom+24,bottom=height-65;
@@ -56,12 +56,15 @@ const Terrain = (() => {
     for(let x=startX;x<=endX;x++)for(let y=startY;y<=endY;y++){
       const entry=tile(level,x,y);if(!entry.ready)continue;const pos=screen([x*worldTile,y*worldTile]);ctx.drawImage(entry.image,...pos,entry.image.width/ratio*scale+.3,entry.image.height/ratio*scale+.3);
     }
-    // Route segments show acquisition order, not invented roads. Context maps omit them.
-    if(config.route){
-      ctx.setLineDash([3,5]);ctx.strokeStyle='#634c2b85';ctx.lineWidth=1;
-      for(let i=1;i<config.points.length;i++){ctx.beginPath();ctx.moveTo(...screen(project(config.points[i-1].xy)));ctx.lineTo(...screen(project(config.points[i].xy)));ctx.stroke()}
-      ctx.setLineDash([]);
+    // Physical roads use game-authored curves; approximate legs remain visibly dotted.
+    // Blue long dashes denote a menu warp, never a traversable trail.
+    for(const segment of config.segments||[]){
+      const points=segment.path||[];if(points.length<2)continue;
+      ctx.beginPath();points.forEach((xy,i)=>i?ctx.lineTo(...screen(project(xy))):ctx.moveTo(...screen(project(xy))));
+      ctx.lineWidth=segment.mode==='warp'?1.5:2;ctx.strokeStyle=segment.mode==='warp'?'#86b7c8b3':'#f0d195d9';
+      ctx.setLineDash(segment.mode==='warp'?[9,7]:[2,5]);ctx.lineCap='round';ctx.stroke();
     }
+    ctx.setLineDash([]);
     const occupied=positionPins();drawPlaces(occupied);lastDrawMs=performance.now()-started;
   }
   function drawPlaces(occupied){
@@ -83,7 +86,7 @@ const Terrain = (() => {
   }
   function positionPins(){
     const reserved=references.find(p=>p.id===config.selected),occupied=reserved?[screen(project(reserved.xy))]:[];
-    const dense=config.route||config.points.length>8;
+    const dense=config.route;
     const ordered=[...config.points].sort((a,b)=>(a.id===config.selected?-1:b.id===config.selected?1:0)||(Number(!!b.focus)-Number(!!a.focus)));
     for(const point of ordered){
       const button=buttons.get(point.id),anchor=screen(project(point.xy));
@@ -102,7 +105,7 @@ const Terrain = (() => {
         ctx.beginPath();ctx.moveTo(...anchor);ctx.lineTo(...pos);ctx.strokeStyle='#344a3dbb';ctx.lineWidth=1;ctx.stroke();ctx.beginPath();ctx.arc(...anchor,2,0,Math.PI*2);ctx.fillStyle='#344a3d';ctx.fill();
       }
       occupied.push(pos);button.style.left=pos[0]+'px';button.style.top=pos[1]+'px';
-      button.className=`map-pin ${config.route?'':'place-pin'} ${point.id===config.selected||point.focus||(!config.route&&config.points.length===1)?'current':''} ${point.done?'done':''} ${point.skipped?'skipped':''}`;
+      button.className=`map-pin ${config.route?'':'place-pin'} ${point.id===config.selected||point.focus||(!config.route&&config.points.length===1)?'current':''} ${point.done?'done':''} ${point.skipped?'skipped':''} ${point.start?'route-start':''} ${point.finish?'route-finish':''}`;
       button.setAttribute('aria-pressed',String(point.id===config.selected));
     }
     if(reserved)occupied.shift();
@@ -168,16 +171,18 @@ const Terrain = (() => {
         const button=document.createElement('button');button.className='map-pin';button.dataset.mapPoint=point.id;button.title=point.label;button.setAttribute('aria-label',point.label);button.innerHTML=`<span>${point.mark}</span>`;
         button.onclick=()=>{config.selected=point.id;config.onSelect(point);schedule()};markers.append(button);buttons.set(point.id,button);
       }
-      if(different){
-        const c=next.camera;
-        if(c&&Array.isArray(c.center)&&c.center.length===2&&c.center.every(Number.isFinite)&&Number.isFinite(c.scale)&&c.scale>0){center=[...c.center];scale=c.scale;constrain();changed()}
-        else fit();
+      const c=next.camera;
+      if(c&&Array.isArray(c.center)&&c.center.length===2&&c.center.every(Number.isFinite)&&Number.isFinite(c.scale)&&c.scale>0){center=[...c.center];scale=c.scale;constrain();changed()}
+      else if(different||next.focusPoint)fit();
+      if(next.focusPoint){
+        const point=config.points.find(p=>p.id===next.focusPoint);
+        if(point){center=project(point.xy);scale=Math.max(scale,1.2);center[1]-=Math.min(70,height*.1)/scale;constrain();changed();}
       }
       schedule();
     },
     hide(){visible=false;if(frame)cancelAnimationFrame(frame);frame=0;},
     camera, resize,
     // Read-only renderer diagnostics support pixel/coordinate regression tests.
-    inspect:()=>({key,visible,width,height,scale,center:[...center],overviewReady,pending:frame,tilesReady:[...tiles.values()].every(t=>t.ready),lastDrawMs,visibleReferences:visibleReferences.map(p=>p.id),references:references.map(p=>({id:p.id,xy:[...p.xy],screen:screen(project(p.xy))})),anchors:config.points.map(p=>({id:p.id,xy:[...p.xy],screen:screen(project(p.xy))}))})
+    inspect:()=>({key,visible,width,height,scale,center:[...center],overviewReady,pending:frame,tilesReady:[...tiles.values()].every(t=>t.ready),lastDrawMs,segments:(config.segments||[]).map(s=>({mode:s.mode,points:s.path?.length,approximate:s.approximate})),visibleReferences:visibleReferences.map(p=>p.id),references:references.map(p=>({id:p.id,xy:[...p.xy],screen:screen(project(p.xy))})),anchors:config.points.map(p=>({id:p.id,xy:[...p.xy],screen:screen(project(p.xy))}))})
   };
 })();

@@ -1,6 +1,6 @@
 # Native walkthrough audit
 
-Verified against the linked reference pages on **6 December 2026**. All prose and SVG diagrams are original. No guide text, Nintendo map texture or third-party diagrams are copied into the repository. Two selected shrine screenshots were subsequently added on 8 December 2026; their editorial use and provenance are documented in CREDITS.md and assets/artwork/sources.json. Sources are attribution and optional reading; no objective requires opening one.
+Verified against the linked reference pages on **6 December 2026**. All prose and SVG diagrams are original. No third-party guide prose or diagrams are copied into the repository. The local in-game basemap and selected editorial images have separate provenance in CREDITS.md. Two selected shrine screenshots were subsequently added on 8 December 2026; their editorial use and provenance are documented in CREDITS.md and assets/artwork/sources.json. Sources are attribution and optional reading; no objective requires opening one.
 
 ## Coverage
 
@@ -445,3 +445,34 @@ The complete, editable instructions are in `walkthroughs.js`. Parent route secti
 ## Reader organization · 7 December 2026
 
 The 91 native sections and all 42 shrine solutions remain available through one reader. Shrines are associated with route chapters, including the two southern Faron shrines in Across Faron. Gale+ and Master Cycle are separate outcomes. The Ballad overview retains its instructions; its formerly nested branches are now attached to the appropriate outcome. Meaningful milestones reference walkthrough sections directly, without checkboxes for puzzle instructions. Historical combined completion/skip states migrate to both rewards.
+
+
+## Contextual depth audit · 9 December 2026
+
+All 26 objectives and all 93 native walkthroughs were reviewed for entry directions, equipment, progression gates, puzzle sequences and acquisition outcomes. The 42 base checklist solutions and 16 DLC solutions retain their scope; the other reference-map shrines are named navigation points, not unimplemented puzzle promises. [assets/data/content-audit.json](assets/data/content-audit.json) records every section, its sources, contextual assumptions, selected gathering coordinates and the final UX review.
+
+The shared Reference library contains 51 concise entries in five categories. Recipes, ingredients, named farming patches, movement/rune mechanics, armor upgrades and combat strategies open the same reader from prose or the library. Existing source sections and six schematic diagrams remain local. Shrine names open their native solution; material names open gathering instructions. Sources stay optional attribution.
+
+Corrections and additions include Tahno O’ah’s actual eastward search beyond Madorna’s aligned cedars; Clavia’s daytime position behind the dye shop; a bow and ordinary arrows before Teba’s test; a Warm Doublet approach without assuming Cryonis; cold-protection alternatives while wearing loaned Snow Boots; and full Zora/Stealth upgrade tiers. No instruction-level checklists were added. Existing material, shrine, vessel and objective identifiers are preserved.
+
+### New supporting research
+
+- [Nintendo’s Eldin field notes](https://www.nintendo.com/ph/zelda/botw/discovery/eldin.html): volcanic air versus heat, fireproof ingredients, lizards, armor and climbing rests.
+- [Tekkub’s game-derived cooking tables](https://tekkub.github.io/botw-cooking/): normal-cook ingredient potency, stamina/yellow-wheel recovery, protection levels and duration. Endura Carrots restore all permanent stamina plus 0.4 yellow wheel each; ordinary Stamella Shrooms use the nonlinear Energizing table. Four Fleet-Lotus Seeds or Swift Violets give level 3 speed. Two peppers give level 1 cold resistance for five minutes; three Sunshrooms give level 2 for 7:30. Critical-cook bonuses are explicitly excluded from the stated normal results.
+- [Secret of the Cedars](https://www.zeldadungeon.net/wiki/Secret_of_the_Cedars) and [cross-check](https://zeldacentral.com/games/breath-of-the-wild/shrine-quests/secret-of-the-cedars/): clue, NPC and entrance directions.
+- [Toren’s donation](https://www.zeldadungeon.net/wiki/A_Gift_for_the_Great_Fairy): optional quest, 500 rupees, approach and return conversation. No Camera or Pikango quest prerequisite is imposed.
+- [Thonky’s Bomb Trial](https://www.thonky.com/zelda-breath-of-the-wild/bomb-trial): rune selection, placement, throwing and detonation. Other recurring mechanics retain their individual wiki sources in `reference-data.js`.
+
+### Route accuracy and presentation
+
+[assets/data/route-audit.json](assets/data/route-audit.json) records the source units and selected road rails. Roads follow game-authored RoutePoint curves and junctions. Dotted off-road approaches/climbs are labeled approximate; blue dashed legs are activated-waypoint fast travel. Rito’s lake crossing uses the four bridge object placements. The Hateno furnace, Kaneli and Benja use object-derived positions. Wilderness and cliff legs are approaches, not precise trails. Ingredient pins identify representative source spawns; availability and drops vary.
+
+Long DLC objectives show their overland stages. Dedicated song readers provide the local trial routes and shrine readers explain ring starts, triggers and rematches; a shrine pin is not falsely represented as its ring-course start. Divine Beast and Final Trial interiors use native instructions and schematic diagrams instead of invented overworld paths. Regional travel may require reaching or activating a warp point first, as the stop instructions state.
+
+### Final UX review
+
+The primary overview geometry and chapter progress model are preserved. One full-screen reader replaces nested walkthrough accordions at every width; contextual readers keep separate history snapshots, even when the same entry appears twice. The pinned header and bottom parent action dismiss one level, restoring scroll, attribution disclosure, overview category/chapter state and map camera. A normal reload restores the final local snapshot for the same browser-history entry, avoiding Chrome’s older pre-pagehide history snapshot.
+
+Removed redundant section-map buttons, duplicate non-milestone detail links and a redundant Read action back to an objective already underneath its map. Root views show Route/Reference/Map; contextual views replace that footer rather than adding another bar. Sources are the only remaining reader accordion. Materials live in their shared upgrade readers. Required progression remains independent of reading and skipped optional/DLC outcomes.
+
+The [Tabantha Tower](https://www.thonky.com/zelda-breath-of-the-wild/tabantha-tower) malice approach and [Gerudo Tower](https://www.thonky.com/zelda-breath-of-the-wild/gerudo-tower) mining elevator now have contextual native instructions. The highlands route approaches via Kara Kara Bazaar instead of suggesting a direct ascent from the town gate.

@@ -1,4 +1,3 @@
-// Original walkthroughs. Source audit and scope: WALKTHROUGHS.md.
 const WALKTHROUGHS = {
   "scout": {
     "title": "Guardian Scout combat",
@@ -521,13 +520,15 @@ const WALKTHROUGHS = {
   "tahno-o-ah": {
     "title": "Tahno O’ah Shrine",
     "steps": [
-      "Optional clue: speak to Clavia near Hateno’s dye shop for Secret of the Cedars. The three cedar trees on Madorna Mountain form a line pointing east.",
-      "From Hateno Ancient Tech Lab, travel north into the snowy Lanayru foothills, then east toward the shrine marker. Follow the cliff face to a cracked rock wall; bomb it to reveal the cave. Bring cold protection and stamina food.",
-      "This is a blessing shrine: open the chest for the Climbing Boots, then take the Spirit Orb from the monk. There is no indoor puzzle."
+      "Find Clavia behind Hateno’s dye shop during the day if you want the quest. Go up Madorna Mountain, north of Hateno Ancient Tech Lab, and find its three summit cedars.",
+      "Line the trees up while looking west from their eastern side, then turn east and keep that line toward Afromsia Coast. Farther east, find cracked rubble in the cliff at the mapped shrine entrance. Detonate a Remote Bomb against it; the cave is not simply behind the three trees.",
+      "Activate the entrance pedestal, then enter. The chest contains the Climbing Boots; speak to the monk for the Spirit Orb. The outdoor search is the puzzle, so there is no indoor trial."
     ],
     "children": [],
     "sources": [
-      "https://zeldawiki.wiki/wiki/Tahno_O%27ah_Shrine"
+      "https://zeldawiki.wiki/wiki/Tahno_O%27ah_Shrine",
+      "https://www.zeldadungeon.net/wiki/Secret_of_the_Cedars",
+      "https://zeldacentral.com/games/breath-of-the-wild/shrine-quests/secret-of-the-cedars/"
     ],
     "locations": [
       {
@@ -538,13 +539,13 @@ const WALKTHROUGHS = {
         ]
       }
     ],
-    "intro": "Hidden cave east of the three Madorna Mountain cedars, in the Lanayru Range. The map pin marks the cave, not the trees."
+    "intro": "The Secret of the Cedars is optional: you may reveal this shrine directly. Bring Remote Bombs, cold protection and a stamina refill before climbing above Hateno."
   },
   "chaas-qeta": {
     "title": "Chaas Qeta Shrine",
     "steps": [
       "From the cliffs southeast of Hateno Ancient Tech Lab, glide toward Tenoko Island. Restore stamina in flight if needed, or use Cryonis to rest on ice pillars along the crossing.",
-      "Inside is a Major Test of Strength. Defeat the Guardian Scout IV using the combat notes below. Bring durable weapons, food, a shield and a bow; the fight is considerably harder than the Plateau trials.",
+      "Inside is a Major Test of Strength. Defeat the Guardian Scout IV using [[walkthrough:scout|Guardian Scout combat]]. Bring durable weapons, food, a shield and a bow; the fight is considerably harder than the Plateau trials.",
       "After the gate opens, take the Climbing Gear from the chest before speaking to the monk."
     ],
     "children": [
@@ -896,7 +897,7 @@ const WALKTHROUGHS = {
   "soh-kofi": {
     "title": "Soh Kofi Shrine",
     "steps": [
-      "Defeat the Guardian Scout II. This Minor Test uses the same dodge, pillar and laser openings described below, with fewer weapons and less health than Chaas Qeta.",
+      "Defeat the Guardian Scout II. This Minor Test uses the same dodge, pillar and laser openings in [[walkthrough:scout|Guardian Scout combat]], with fewer weapons and less health than Chaas Qeta.",
       "Open the chest beyond its gate if wanted, then speak to the monk for the Spirit Orb."
     ],
     "children": [
@@ -1066,7 +1067,7 @@ const WALKTHROUGHS = {
     "title": "Statue & sword photo route",
     "steps": [
       "Accept The Eighth Heroine from Bozai outside Gerudo Town while wearing the complete Gerudo outfit. Take his loaned Snow Boots. Bring the Camera, stamina food and two levels of cold protection: the boots have none.",
-      "From Gerudo Tower travel northwest through the highlands toward Gerudo Summit, then continue northwest past Risoka Snowfield. The statue stands in a deep canyon northwest of the summit. The map’s statue marker marks its body; stand back on a ledge so its head and torso fit in the Camera. Save a photo only once the Eighth Heroine label appears.",
+      "From Gerudo Tower travel northwest toward Risoka Snowfield, then north toward the canyon northwest of Gerudo Summit. The Eighth Heroine statue stands below the cliffs. Stand back on a ledge so its head and torso fit in the Camera. Save a photo only once the Eighth Heroine label appears.",
       "Before leaving the highlands, go southeast from the statue toward the giant sword on Gerudo Summit’s southern slope. Photograph it with the Forgotten Sword label visible. This photo can be taken before its quest starts.",
       "Return to Bozai in the Gerudo outfit and show the statue photo. He exchanges the loaned boots for Sand Boots. Speak to him again near the town entrance to start The Forgotten Sword, then show the sword photo for permanent Snow Boots."
     ],
@@ -1551,7 +1552,7 @@ const WALKTHROUGHS = {
     "title": "Revali’s Song · Gale+",
     "steps": [
       "Find Kass at the monument south of Rito Village, on the ridge between Cuho Mountain and Strock Lake. Read the three map clues and speak to him to start the song.",
-      "Complete the three challenges and shrines below in any order. Return to Vah Medoh above Rito Village with all three Medoh emblems. Accept the rematch and use the Windblight strategy below with its supplied bow and arrows.",
+      "Complete the three challenges and shrines below in any order. Return to Vah Medoh above Rito Village with all three Medoh emblems. Accept the rematch and use the Windblight strategy with its supplied bow and arrows.",
       "Use normal arrows for eye shots while riding updrafts, then attack when it falls. Your normal gear is restored after the fight. Speak through Kass’s scene to receive Revali’s Gale+, with a two-minute recharge after all charges are spent."
     ],
     "children": [
@@ -2011,5 +2012,65 @@ const WALKTHROUGHS = {
       "https://zeldacollection.de/en/walkthroughs/breath-of-the-wild/the-final-trial-monk-maz-koshia-and-master-cycle-zero/"
     ],
     "locations": []
+  },
+  "zora-upgrades": {
+    "title": "Zora Set · two-star upgrades",
+    "intro": "Waterfall climbing needs only the Zora Armor. These optional full-set upgrades reduce the stamina spent on swim dashes.",
+    "steps": [
+      "Acquire the Zora Armor, Zora Helm and Zora Greaves. Awaken two Great Fairies; either one can perform both upgrade tiers.",
+      "For all three ★ upgrades, gather nine Lizalfos Horns. For all three ★★ upgrades, gather fifteen Lizalfos Talons and fifteen Hyrule Bass. These are additional second-tier costs, not alternatives to the first tier.",
+      "At a fairy, upgrade each piece once, then again. Equip all three pieces at ★★ or higher for Swim Dash Stamina Up. Changing to other boots or a different hood removes the bonus."
+    ],
+    "children": [],
+    "locations": [
+      {
+        "label": "Cotera",
+        "xy": [
+          1976,
+          -846
+        ]
+      },
+      {
+        "label": "Kaysa",
+        "xy": [
+          -3538.73,
+          746.06
+        ]
+      }
+    ],
+    "sources": [
+      "https://zeldawiki.wiki/wiki/Zora_Set",
+      "https://zeldawiki.wiki/wiki/Great_Fairy_Fountain"
+    ]
+  },
+  "stealth-upgrades": {
+    "title": "Stealth Set · two-star upgrades",
+    "intro": "This optional set combines quieter gathering with a nighttime movement bonus. Buy all three pieces in Kakariko for 1,800 rupees total.",
+    "steps": [
+      "Buy the Stealth Mask (500), Chest Guard (700) and Tights (600) from Enchanted, Kakariko’s armor shop. Awaken two Great Fairies.",
+      "The three ★ upgrades use nine Blue Nightshade total. The three ★★ upgrades add fifteen more Blue Nightshade and fifteen Sunset Fireflies: gather twenty-four flowers and fifteen insects across both tiers.",
+      "Visit either awakened fairy and upgrade each piece twice. Wear all three between 21:00 and 04:00 for Night Speed Up. Stealth itself helps you approach Hightail Lizards, fireflies and horses without scaring them."
+    ],
+    "children": [],
+    "locations": [
+      {
+        "label": "Enchanted · Kakariko armor shop",
+        "xy": [
+          1857.8,
+          -980.65
+        ]
+      },
+      {
+        "label": "Cotera",
+        "xy": [
+          1976,
+          -846
+        ]
+      }
+    ],
+    "sources": [
+      "https://zeldawiki.wiki/wiki/Stealth_Set",
+      "https://zeldawiki.wiki/wiki/Great_Fairy_Fountain"
+    ]
   }
 };
